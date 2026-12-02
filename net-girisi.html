@@ -35,7 +35,6 @@
         .input-group input { width: 100%; padding: 12px; border: 2px solid #bdc3c7; border-radius: 8px; font-size: 15px; transition: 0.3s; }
         .input-group input:focus { border-color: #1e3c72; outline: none; box-shadow: 0 0 8px rgba(30, 60, 114, 0.3); }
 
-        /* YÜKSEKLİK ARTIRILDI VE SATIRLAR SIKIŞTIRILDI */
         .ogrenci-liste-container { max-height: 60vh; overflow-y: auto; border: none; background: white; }
         .ogrenci-liste-container::-webkit-scrollbar { width: 8px; }
         .ogrenci-liste-container::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 8px; }
@@ -50,7 +49,6 @@
         .ogrenci-satiri.hatali { background-color: #f8d7da !important; }
         
         .ogrenci-bilgi { flex: 1; }
-        /* PUNTO KÜÇÜLTÜLDÜ */
         .ogrenci-adi { font-weight: bold; color: #2c3e50; font-size: 14px; }
         .ogrenci-id { font-size: 10px; color: #7f8c8d; margin-top: 1px; }
         
@@ -86,7 +84,8 @@
         .mini-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         .mini-table tr:last-child td { border-bottom: none; }
 
-        .token-box { border: 2px solid #f1c40f; border-radius: 10px; background: #fffdf5; padding: 15px; }
+        /* TOKEN KUTUSU EN ALTA TAŞINDI */
+        .token-box { border: 2px solid #f1c40f; border-radius: 10px; background: #fffdf5; padding: 15px; margin-top: auto; }
         .token-box input { width: 100%; padding: 10px; border: 2px solid #bdc3c7; border-radius: 6px; font-size: 14px; }
 
         .trend-container { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px; }
@@ -169,12 +168,7 @@
 
             <!-- SAĞ TARAF -->
             <div class="right-panel">
-                <div class="token-box">
-                    <div style="font-size: 16px; font-weight: bold; color: #1e3c72; margin-bottom: 8px;">🔑 Sistem Bağlantısı</div>
-                    <label style="font-size: 13px; font-weight: 600; color: #856404; margin-bottom: 5px; display: block;">GitHub Token</label>
-                    <input type="password" id="tokenInput" placeholder="ghp_... şeklinde token" oninput="formuKontrolEt()">
-                </div>
-
+                <!-- 1. Tablo: Son Yapılan Deneme -->
                 <div class="mini-card theme-blue">
                     <div class="mini-card-header" id="sonDenemeBaslik">Son Yapılan Deneme Sıralaması</div>
                     <table class="mini-table">
@@ -191,6 +185,7 @@
                     </table>
                 </div>
 
+                <!-- 2. Tablo: Tüm Zamanlar -->
                 <div class="mini-card theme-blue">
                     <div class="mini-card-header">Tüm Zamanlar Sıralaması</div>
                     <table class="mini-table">
@@ -205,6 +200,13 @@
                             <tr><td colspan="3" style="text-align:center;">Yükleniyor...</td></tr>
                         </tbody>
                     </table>
+                </div>
+
+                <!-- 3. Token Kutusu: En Altta -->
+                <div class="token-box">
+                    <div style="font-size: 16px; font-weight: bold; color: #1e3c72; margin-bottom: 8px;">🔑 Sistem Bağlantısı</div>
+                    <label style="font-size: 13px; font-weight: 600; color: #856404; margin-bottom: 5px; display: block;">GitHub Token</label>
+                    <input type="password" id="tokenInput" placeholder="ghp_... şeklinde token" oninput="formuKontrolEt()">
                 </div>
             </div>
         </div>
