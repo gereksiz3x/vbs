@@ -27,67 +27,65 @@
             justify-content: center; 
         }
         
+        /* EKRANDAKİ NORMAL TASARIM */
         .container { width: 100%; max-width: 1000px; background: white; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); overflow: hidden; position: relative; }
-        
         .header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 25px 20px; text-align: center; position: relative; }
         .header h1 { font-size: 1.8rem; margin-bottom: 8px; }
         .header p { font-size: 1rem; opacity: 0.8; }
-        
-        .pdf-btn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: white;
-            color: var(--primary);
-            border: none;
-            padding: 10px 15px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 14px;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            transition: 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
+        .pdf-btn { position: absolute; top: 20px; right: 20px; background: white; color: var(--primary); border: none; padding: 10px 15px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: 0.3s; display: flex; align-items: center; gap: 5px; }
         .pdf-btn:hover { background: #f1f3f5; transform: translateY(-2px); }
-
         .content { padding: 25px; display: flex; flex-direction: column; gap: 20px; }
-        
         .student-name { font-size: 1.6rem; font-weight: 700; color: var(--secondary); text-align: center; margin-bottom: 5px; }
-
         .section-card { border-radius: 12px; padding: 15px; margin-bottom: 10px; }
-        
         .latest-exam-card { background-color: #f0f7ff; border: 2px solid #bbdefb; }
         .latest-exam-card .section-title { color: #1565c0; font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; border-bottom: 2px solid #90caf9; padding-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-        
         .general-status-card { background-color: #fffde7; border: 2px solid #fff59d; }
         .general-status-card .section-title { color: #f57f17; font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; border-bottom: 2px solid #fff176; padding-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-
         .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
         .general-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        
         .stat-item { background: white; padding: 10px; border-radius: 8px; text-align: center; border: 1px solid #e0e0e0; display: flex; flex-direction: column; justify-content: center; }
         .stat-label { font-size: 0.75rem; color: #6c757d; margin-bottom: 5px; font-weight: 600; line-height: 1.2; }
         .stat-value { font-size: 1.2rem; font-weight: bold; color: var(--primary); }
-        
         .ai-box { margin-top: 12px; background: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 100%); border-left: 5px solid var(--primary); padding: 12px; border-radius: 8px; font-size: 0.9rem; line-height: 1.4; color: #333; }
         .ai-box strong { color: var(--primary); }
-
         .card { background: white; border-radius: 12px; padding: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border); }
         .card-title { color: var(--primary); font-size: 1.1rem; margin-bottom: 12px; font-weight: 600; border-bottom: 2px solid var(--light); padding-bottom: 8px; display: flex; align-items: center; gap: 8px; }
-        
         .table-responsive { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
         th, td { padding: 8px; text-align: center; border-bottom: 1px solid var(--border); }
         th { background: var(--primary); color: white; font-weight: 600; }
         tr:nth-child(even) { background: var(--light); }
-        
         .btn-show-all { display: block; width: 100%; padding: 12px; margin-top: 15px; background: #e3f2fd; color: var(--primary); border: 1px solid #bbdefb; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
         .btn-show-all:hover { background: #bbdefb; }
-
         .chart-container { position: relative; height: 220px; width: 100%; }
+
+        /* SADECE PDF İÇİN GİZLİ ALAN (Öğretmen panelindeki gibi) */
+        #pdf-report-area {
+            display: none;
+            padding: 15px;
+            background: white;
+            color: #333;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        #pdf-report-area .report-header { text-align: center; margin-bottom: 10px; }
+        #pdf-report-area .report-header h1 { color: #1e3c72; font-size: 20px; margin: 0 0 2px 0; }
+        #pdf-report-area .report-header p { color: #666; font-size: 11px; margin: 0; }
+        .pdf-section { margin-bottom: 12px; }
+        .pdf-section h2 { color: #1e3c72; font-size: 14px; border-bottom: 1px solid #1e3c72; padding-bottom: 3px; margin-bottom: 8px; text-transform: uppercase; }
+        
+        .pdf-summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+        .pdf-summary-item { background: #f8f9fa; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #ddd; display: flex; flex-direction: column; justify-content: center; }
+        .pdf-summary-label { font-size: 10px; color: #555; font-weight: bold; margin-bottom: 3px; }
+        .pdf-summary-value { font-size: 14px; font-weight: bold; color: #1e3c72; }
+        
+        .pdf-tables-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 12px; }
+        .pdf-table-container { border: 1px solid #ccc; border-radius: 6px; overflow: hidden; }
+        .pdf-table-container h3 { background: #1e3c72; color: white; font-size: 12px; padding: 6px; margin: 0; text-align: center; }
+        .pdf-table-container table { width: 100%; border-collapse: collapse; font-size: 10px; }
+        .pdf-table-container th, .pdf-table-container td { border-bottom: 1px solid #eee; padding: 4px 6px; text-align: center; }
+        .pdf-table-container th { background-color: #e3f2fd; color: #1e3c72; font-weight: bold; }
+        .pdf-table-container td:nth-child(2) { text-align: left; }
+        .pdf-table-container tr:nth-child(even) { background-color: #fafafa; }
 
         @media (max-width: 900px) {
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -98,29 +96,11 @@
             .header { padding: 15px; }
             th, td { padding: 6px 4px; font-size: 0.75rem; }
         }
-
-        /* PDF İÇİN AGRESİF KÜÇÜLTME AYARLARI */
-        .pdf-mode { padding: 0 !important; }
-        .pdf-mode .btn-show-all { display: none !important; }
-        .pdf-mode .header { padding: 10px !important; }
-        .pdf-mode .header h1 { font-size: 1.2rem; }
-        .pdf-mode .header p { font-size: 0.8rem; }
-        .pdf-mode .content { padding: 5px !important; gap: 5px !important; }
-        .pdf-mode .card { padding: 8px !important; margin-bottom: 5px !important; border: none; box-shadow: none; }
-        .pdf-mode .card-title { font-size: 0.9rem; padding-bottom: 4px; margin-bottom: 5px; }
-        .pdf-mode .student-name { font-size: 1.2rem; margin-bottom: 2px; }
-        .pdf-mode .section-card { padding: 8px !important; margin-bottom: 5px !important; }
-        .pdf-mode .section-title { font-size: 0.9rem; margin-bottom: 5px; padding-bottom: 2px; }
-        .pdf-mode .stat-item { padding: 4px !important; }
-        .pdf-mode .stat-label { font-size: 0.65rem; margin-bottom: 2px; }
-        .pdf-mode .stat-value { font-size: 0.9rem; }
-        .pdf-mode .ai-box { padding: 5px !important; font-size: 0.75rem; margin-top: 5px; }
-        .pdf-mode th, .pdf-mode td { padding: 3px 2px !important; font-size: 0.7rem; }
-        .pdf-mode .chart-container { height: 150px !important; margin-top: 5px; }
     </style>
 </head>
 <body>
-    <div class="container" id="pdf-alani">
+    <!-- EKRANDA GÖRÜNEN KISIM -->
+    <div class="container">
         <div class="header">
             <button class="pdf-btn" onclick="pdfIndir()">📥 PDF İndir</button>
             <h1>Deneme Sonuç Sistemi</h1>
@@ -133,7 +113,6 @@
             </div>
 
             <div class="card" id="historyCard" style="display:none;">
-                <!-- Başlık değiştirildi -->
                 <div class="card-title">📅 Son 5 Deneme</div>
                 <div class="table-responsive">
                     <table>
@@ -159,6 +138,16 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <!-- SADECE PDF İÇİN GİZLİ ALAN -->
+    <div id="pdf-report-area">
+        <div class="report-header">
+            <h1>Deneme Sonuç Belgesi</h1>
+            <p>Detaylı performans ve gelişim analizi</p>
+        </div>
+
+        <div id="pdfStudentInfo"></div>
     </div>
 
     <script>
@@ -267,7 +256,6 @@
         if (globalData) {
             displayExamHistory(globalData, globalData.exams.length);
             document.getElementById('btnShowAll').style.display = 'none'; 
-            // Tümü görününce başlığı değiştirebiliriz ama şimdilik sabit kalsın.
         }
     }
 
@@ -307,6 +295,7 @@
 
     function displayStudentInfo(data, ogrOrtalama, genelSiralama, genelToplamOgrenci, sinifGenelOrtalamasi, maxDeneme) {
         const infoDiv = document.getElementById('studentInfo');
+        const pdfDiv = document.getElementById('pdfStudentInfo');
         const latest = data.exams[0];
         const previous = data.exams[1]; 
         
@@ -324,91 +313,74 @@
         let netDegisimRenk = 'var(--primary)';
         if (previous) {
             const diff = latest.score - previous.score;
-            if (diff > 0) {
-                netDegisimText = `+${diff.toFixed(2)}`;
-                netDegisimRenk = 'var(--success)';
-            } else if (diff < 0) {
-                netDegisimText = `${diff.toFixed(2)}`;
-                netDegisimRenk = 'var(--danger)';
-            } else {
-                netDegisimText = 'Aynı';
-            }
+            if (diff > 0) { netDegisimText = `+${diff.toFixed(2)}`; netDegisimRenk = 'var(--success)'; }
+            else if (diff < 0) { netDegisimText = `${diff.toFixed(2)}`; netDegisimRenk = 'var(--danger)'; }
+            else { netDegisimText = 'Aynı'; }
         }
 
         let genelSiralamaText = genelSiralama ? genelSiralama : '-';
         const gosterilecekSoruSayisi = latest.totalQuestions ? latest.totalQuestions : '-';
 
+        // 1. EKRAN GÖRÜNÜMÜ
         infoDiv.innerHTML = `
             <div class="student-name">${formatName(data.name)}</div>
-            
-            <div class="section-card latest-exam-card" id="latestExamContainer">
+            <div class="section-card latest-exam-card">
                 <div class="section-title">🎯 Son Deneme Detayları (${latest.examName})</div>
                 <div class="stats-grid">
-                    <div class="stat-item">
-                        <div class="stat-label">Net</div>
-                        <div class="stat-value">${latest.score}</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Soru Sayısı</div>
-                        <div class="stat-value">${gosterilecekSoruSayisi}</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Başarı Yüzdesi</div>
-                        <div class="stat-value" style="color: var(--success);">${yuzde}</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">En İyi Net (Rekor)</div>
-                        <div class="stat-value" style="color: #f72585;">${kisiselRekor}</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Sınıf Ortalaması</div>
-                        <div class="stat-value" style="color: var(--warning);">${gosterilecekOrt !== null ? gosterilecekOrt : '-'}</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Deneme Sırası</div>
-                        <div class="stat-value">${gosterilecekSira !== null ? gosterilecekSira : '-'}</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Katılan Öğrenci</div>
-                        <div class="stat-value">${gosterilecekKatilim !== null ? gosterilecekKatilim : '-'}</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Net Değişimi</div>
-                        <div class="stat-value" style="color: ${netDegisimRenk};">${netDegisimText}</div>
-                    </div>
+                    <div class="stat-item"><div class="stat-label">Net</div><div class="stat-value">${latest.score}</div></div>
+                    <div class="stat-item"><div class="stat-label">Soru Sayısı</div><div class="stat-value">${gosterilecekSoruSayisi}</div></div>
+                    <div class="stat-item"><div class="stat-label">Başarı Yüzdesi</div><div class="stat-value" style="color: var(--success);">${yuzde}</div></div>
+                    <div class="stat-item"><div class="stat-label">En İyi Net (Rekor)</div><div class="stat-value" style="color: #f72585;">${kisiselRekor}</div></div>
+                    <div class="stat-item"><div class="stat-label">Sınıf Ortalaması</div><div class="stat-value" style="color: var(--warning);">${gosterilecekOrt !== null ? gosterilecekOrt : '-'}</div></div>
+                    <div class="stat-item"><div class="stat-label">Deneme Sırası</div><div class="stat-value">${gosterilecekSira !== null ? gosterilecekSira : '-'}</div></div>
+                    <div class="stat-item"><div class="stat-label">Katılan Öğrenci</div><div class="stat-value">${gosterilecekKatilim !== null ? gosterilecekKatilim : '-'}</div></div>
+                    <div class="stat-item"><div class="stat-label">Net Değişimi</div><div class="stat-value" style="color: ${netDegisimRenk};">${netDegisimText}</div></div>
                 </div>
-                <div class="ai-box">
-                    <strong>🤖 Değerlendirme:</strong> ${generateAIComment(data, latest, previous, gosterilecekOrt)}
-                </div>
+                <div class="ai-box"><strong>🤖 Değerlendirme:</strong> ${generateAIComment(data, latest, previous, gosterilecekOrt)}</div>
             </div>
-
             <div class="section-card general-status-card">
                 <div class="section-title">📊 Genel Durum (Tüm Denemeler)</div>
                 <div class="general-stats-grid">
-                    <div class="stat-item">
-                        <div class="stat-label">Toplam Deneme Sayısı</div>
-                        <div class="stat-value" style="font-size: 1.3rem;">${maxDeneme}</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Öğrencinin Katıldığı</div>
-                        <div class="stat-value" style="font-size: 1.3rem;">${data.exams.length}</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Sınıfın Genel Ort.</div>
-                        <div class="stat-value" style="font-size: 1.3rem; color: #6a4c93;">${sinifGenelOrtalamasi}</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Öğrencinin Genel Ort.</div>
-                        <div class="stat-value" style="font-size: 1.3rem; color: var(--success);">${ogrOrtalama}</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Sınıf Mevcudu</div>
-                        <div class="stat-value" style="font-size: 1.3rem;">${genelToplamOgrenci}</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Genel Sıralaması</div>
-                        <div class="stat-value" style="font-size: 1.3rem;">${genelSiralamaText}</div>
-                    </div>
+                    <div class="stat-item"><div class="stat-label">Toplam Deneme Sayısı</div><div class="stat-value" style="font-size: 1.3rem;">${maxDeneme}</div></div>
+                    <div class="stat-item"><div class="stat-label">Öğrencinin Katıldığı</div><div class="stat-value" style="font-size: 1.3rem;">${data.exams.length}</div></div>
+                    <div class="stat-item"><div class="stat-label">Sınıfın Genel Ort.</div><div class="stat-value" style="font-size: 1.3rem; color: #6a4c93;">${sinifGenelOrtalamasi}</div></div>
+                    <div class="stat-item"><div class="stat-label">Öğrencinin Genel Ort.</div><div class="stat-value" style="font-size: 1.3rem; color: var(--success);">${ogrOrtalama}</div></div>
+                    <div class="stat-item"><div class="stat-label">Sınıf Mevcudu</div><div class="stat-value" style="font-size: 1.3rem;">${genelToplamOgrenci}</div></div>
+                    <div class="stat-item"><div class="stat-label">Genel Sıralaması</div><div class="stat-value" style="font-size: 1.3rem;">${genelSiralamaText}</div></div>
+                </div>
+            </div>
+        `;
+
+        // 2. PDF GİZLİ ALAN GÖRÜNÜMÜ
+        pdfDiv.innerHTML = `
+            <div style="text-align:center; font-size:18px; font-weight:bold; color:#3a0ca3; margin-bottom:10px;">${formatName(data.name)}</div>
+            
+            <div class="pdf-section">
+                <h2>Son Deneme Detayları (${latest.examName})</h2>
+                <div class="pdf-summary-grid">
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Net</div><div class="pdf-summary-value">${latest.score}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Soru Sayısı</div><div class="pdf-summary-value">${gosterilecekSoruSayisi}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Başarı Yüzdesi</div><div class="pdf-summary-value" style="color: #2ec4b6;">${yuzde}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">En İyi Net</div><div class="pdf-summary-value" style="color: #f72585;">${kisiselRekor}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Sınıf Ortalaması</div><div class="pdf-summary-value" style="color: #ff9f1c;">${gosterilecekOrt}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Deneme Sırası</div><div class="pdf-summary-value">${gosterilecekSira}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Katılan Öğrenci</div><div class="pdf-summary-value">${gosterilecekKatilim}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Net Değişimi</div><div class="pdf-summary-value">${netDegisimText}</div></div>
+                </div>
+                <div style="margin-top:5px; padding:8px; background:#f0f7ff; border-left:3px solid #4361ee; font-size:11px; border-radius:4px;">
+                    <strong>Değerlendirme:</strong> ${generateAIComment(data, latest, previous, gosterilecekOrt)}
+                </div>
+            </div>
+
+            <div class="pdf-section">
+                <h2>Genel Durum (Tüm Denemeler)</h2>
+                <div class="pdf-summary-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Toplam Deneme</div><div class="pdf-summary-value">${maxDeneme}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Katıldığı Deneme</div><div class="pdf-summary-value">${data.exams.length}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Sınıfın Genel Ort.</div><div class="pdf-summary-value">${sinifGenelOrtalamasi}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Öğrencinin Genel Ort.</div><div class="pdf-summary-value" style="color: #2ec4b6;">${ogrOrtalama}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Sınıf Mevcudu</div><div class="pdf-summary-value">${genelToplamOgrenci}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Genel Sıralaması</div><div class="pdf-summary-value">${genelSiralamaText}</div></div>
                 </div>
             </div>
         `;
@@ -475,39 +447,47 @@
     }
 
     function pdfIndir() {
-        const element = document.getElementById('pdf-alani');
+        const element = document.getElementById('pdf-report-area');
         
-        // Butonu gizle
-        document.querySelector('.pdf-btn').style.display = 'none';
+        // PDF alanındaki tabloyu doldur (Sadece son 5 deneme)
+        const historyTable = document.createElement('div');
+        historyTable.className = 'pdf-section';
+        historyTable.innerHTML = `
+            <h2>Son 5 Deneme</h2>
+            <div class="pdf-table-container">
+                <table id="pdfHistoryTable">
+                    <thead><tr><th>Deneme</th><th>Net</th><th>Yüzde (%)</th><th>Sıra</th><th>Sınıf Ort.</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        `;
         
-        // PDF modunu aç
-        element.classList.add('pdf-mode');
+        // Eğer daha önce eklenmişse temizle
+        const existingTable = element.querySelector('.pdf-history-section');
+        if(existingTable) existingTable.remove();
 
-        // Tabloyu son 5 denemeye sabitle
-        if (globalData) {
-            displayExamHistory(globalData, 5);
-        }
-
-        const opt = {
-            margin: [0, 0, 0, 0], // Kenar boşluğunu sıfırladık ki taşmasın
-            filename: 'Deneme-Sonuc-Belgesi.pdf',
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
-            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
-            // KRİTİK AYAR: Sayfa bölünmesini engelle ve sığdır
-            pagebreak: { mode: ['avoid-all'] }
-        };
+        historyTable.classList.add('pdf-history-section');
         
-        html2pdf().set(opt).from(element).save().then(() => {
-            // İşlem bitince eski haline getir
-            document.querySelector('.pdf-btn').style.display = 'flex';
-            element.classList.remove('pdf-mode');
-            
-            if (globalData && globalData.exams.length > 5) {
-                document.getElementById('btnShowAll').style.display = 'block';
-            }
+        // Tablo verisini doldur
+        const pdfTbody = historyTable.querySelector('tbody');
+        const examsToShow = globalData.exams.slice(0, 5);
+        examsToShow.forEach(exam => {
+            const hesaplanan = gecmisDenemeHesapla(exam.examName, exam.score);
+            const gosterilecekOrt = exam.classAverage || hesaplanan.avg;
+            const gosterilecekSira = exam.rank || hesaplanan.rank;
+            const yuzde = exam.yuzde ? `%${exam.yuzde}` : '-';
+            pdfTbody.innerHTML += `<tr><td>${exam.examName}</td><td>${exam.score}</td><td>${yuzde}</td><td>${gosterilecekSira}</td><td>${gosterilecekOrt}</td></tr>`;
         });
-    }
-    </script>
-</body>
-</html>
+        
+        element.appendChild(historyTable);
+
+        // Grafik kopyası oluştur (orijinal canvas'ı kullanmak PDF'te sorun çıkarabilir)
+        const chartCanvas = document.getElementById('scoreChart');
+        if(chartCanvas) {
+            const chartClone = document.createElement('div');
+            chartClone.className = 'pdf-section pdf-chart-section';
+            chartClone.innerHTML = `<h2>Net Değişim Grafiği</h2><div style="width:100%; height:180px;"><canvas id="pdfScoreChart"></canvas></div>`;
+            element.appendChild(chartClone);
+            
+            // Grafiği yeni canvas'a çiz
+            const ctx = document.getElementById('pdf
