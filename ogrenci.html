@@ -490,4 +490,42 @@
             element.appendChild(chartClone);
             
             // Grafiği yeni canvas'a çiz
-            const ctx = document.getElementById('pdf
+            const ctx = document.getElementById('pdfScoreChart').getContext('2d');
+            const exams = globalData.exams.slice().reverse(); 
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: exams.map(e => e.examName),
+                    datasets: [{
+                        label: 'Net', data: exams.map(e => e.score),
+                        borderColor: '#4361ee', backgroundColor: 'rgba(67, 97, 238, 0.1)',
+                        borderWidth: 2, tension: 0.3, fill: true, pointRadius: 2
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+            });
+        }
+
+        element.style.display = 'block'; 
+
+        const opt = {
+            margin: [0.2, 0.2, 0.2, 0.2], 
+            filename: 'Deneme-Sonuc-Belgesi.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
+            pagebreak: { mode: ['avoid-all'] }
+        };
+        
+        html2pdf().set(opt).from(element).save().then(() => {
+            element.style.display = 'none';
+            // Eklenen geçici alanları temizle
+            const tbl = element.querySelector('.pdf-history-section');
+            if(tbl) tbl.remove();
+            const chart = element.querySelector('.pdf-chart-section');
+            if(chart) chart.remove();
+        });
+    }
+    </script>
+</body>
+</html>
