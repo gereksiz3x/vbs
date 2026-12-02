@@ -122,22 +122,45 @@
         .btn-cancel { background: #95a5a6; color: white; }
         .btn-confirm { background: #2ecc71; color: white; }
 
-        /* SADECE PDF İÇİN GİZLİ ALAN (Raporun görünmesini istediğimiz kısmı) */
+        /* SADECE PDF İÇİN GİZLİ ALAN - YENİ TASARIM */
         #pdf-report-area {
             display: none;
-            padding: 20px;
+            padding: 15px;
             background: white;
             color: #333;
+            font-family: 'Segoe UI', Arial, sans-serif;
         }
-        #pdf-report-area .report-header { text-align: center; margin-bottom: 20px; }
-        #pdf-report-area .report-header h1 { color: #1e3c72; font-size: 24px; margin-bottom: 5px; }
-        #pdf-report-area .report-header p { color: #666; font-size: 14px; }
-        #pdf-report-area .report-section { margin-bottom: 20px; }
-        #pdf-report-area .report-section h2 { color: #1e3c72; font-size: 18px; border-bottom: 2px solid #1e3c72; padding-bottom: 5px; margin-bottom: 10px; }
-        #pdf-report-area table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 15px; }
-        #pdf-report-area th, #pdf-report-area td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-        #pdf-report-area th { background-color: #f2f2f2; color: #333; font-weight: bold; }
-        #pdf-report-area tr:nth-child(even) { background-color: #f9f9f9; }
+        #pdf-report-area .report-header { text-align: center; margin-bottom: 10px; }
+        #pdf-report-area .report-header h1 { color: #1e3c72; font-size: 20px; margin: 0 0 2px 0; }
+        #pdf-report-area .report-header p { color: #666; font-size: 11px; margin: 0; }
+        
+        /* Rapor Grid Yapısı */
+        .pdf-section { margin-bottom: 12px; }
+        .pdf-section h2 { color: #1e3c72; font-size: 14px; border-bottom: 1px solid #1e3c72; padding-bottom: 3px; margin-bottom: 8px; text-transform: uppercase; }
+        
+        /* 4 Kutu Genel Durum */
+        .pdf-summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .pdf-summary-item { background: #f8f9fa; padding: 8px; border-radius: 6px; text-align: center; border: 1px solid #ddd; }
+        .pdf-summary-label { font-size: 10px; color: #555; font-weight: bold; margin-bottom: 2px; }
+        .pdf-summary-value { font-size: 14px; font-weight: bold; color: #1e3c72; }
+        .pdf-summary-sub { font-size: 9px; color: #888; }
+        
+        /* İki Tablo Yan Yana */
+        .pdf-tables-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 12px; }
+        .pdf-table-container { border: 1px solid #ccc; border-radius: 6px; overflow: hidden; }
+        .pdf-table-container h3 { background: #1e3c72; color: white; font-size: 12px; padding: 6px; margin: 0; text-align: center; }
+        .pdf-table-container table { width: 100%; border-collapse: collapse; font-size: 10px; }
+        .pdf-table-container th, .pdf-table-container td { border-bottom: 1px solid #eee; padding: 4px 6px; text-align: center; }
+        .pdf-table-container th { background-color: #e3f2fd; color: #1e3c72; font-weight: bold; }
+        .pdf-table-container td:nth-child(2) { text-align: left; }
+        .pdf-table-container tr:nth-child(even) { background-color: #fafafa; }
+
+        /* Trendler Alt Alta ve Küçük */
+        .pdf-trends-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .pdf-trend-box { border: 1px solid #ccc; border-radius: 6px; padding: 8px; }
+        .pdf-trend-title { font-size: 11px; font-weight: bold; margin-bottom: 5px; border-bottom: 1px solid #eee; padding-bottom: 3px; }
+        .pdf-trend-list { font-size: 10px; padding-left: 15px; margin: 0; }
+        .pdf-trend-list li { margin-bottom: 2px; }
 
         @media (max-width: 1024px) {
             .layout-grid { grid-template-columns: 1fr; padding: 15px; }
@@ -156,6 +179,7 @@
     </style>
 </head>
 <body>
+    <!-- Panelin normal görünen kısmı -->
     <div class="main-wrapper">
         <div class="header">
             <button class="pdf-menu-btn" onclick="toggleMenu()">📄 Dışa Aktar</button>
@@ -168,7 +192,6 @@
         </div>
 
         <div class="layout-grid">
-            <!-- SOL TARAF (Görünür panel) -->
             <div class="left-panel">
                 <div class="class-summary-box">
                     <div class="summary-title">📊 Sınıf Genel Durumu</div>
@@ -221,7 +244,6 @@
                 </div>
             </div>
 
-            <!-- SAĞ TARAF (Görünür panel) -->
             <div class="right-panel">
                 <div class="mini-card theme-blue">
                     <div class="mini-card-header" id="sonDenemeBaslik">Son Yapılan Deneme Sıralaması</div>
@@ -248,61 +270,69 @@
         </div>
     </div>
 
-    <!-- SADECE PDF İÇİN GİZLİ RAPOR ALANI -->
+    <!-- SADECE PDF İÇİN GİZLİ ALAN -->
     <div id="pdf-report-area">
         <div class="report-header">
             <h1>VBS Sınıf Özet Raporu</h1>
-            <p>Bu rapor sistem tarafından otomatik oluşturulmuştur.</p>
+            <p>Otomatik oluşturulmuştur</p>
         </div>
         
-        <div class="report-section">
+        <!-- 1. Sırada Genel Durum -->
+        <div class="pdf-section">
             <h2>📊 Sınıf Genel Durumu</h2>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #ddd;">
-                    <div style="font-size: 12px; color: #666;">Toplam Yapılan Deneme</div>
-                    <div style="font-size: 20px; font-weight: bold; color: #1e3c72;" id="pdfToplamDeneme">-</div>
+            <div class="pdf-summary-grid">
+                <div class="pdf-summary-item">
+                    <div class="pdf-summary-label">Toplam Deneme</div>
+                    <div class="pdf-summary-value" id="pdfToplamDeneme">-</div>
                 </div>
-                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #ddd;">
-                    <div style="font-size: 12px; color: #666;">Sınıf Genel Ortalaması</div>
-                    <div style="font-size: 20px; font-weight: bold; color: #1e3c72;" id="pdfSinifOrt">-</div>
+                <div class="pdf-summary-item">
+                    <div class="pdf-summary-label">Sınıf Ortalaması</div>
+                    <div class="pdf-summary-value" id="pdfSinifOrt">-</div>
                 </div>
-                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #ddd;">
-                    <div style="font-size: 12px; color: #666;">En Yüksek Ortalama</div>
-                    <div style="font-size: 20px; font-weight: bold; color: #27ae60;" id="pdfEnYuksekOrt">-</div>
-                    <div style="font-size: 12px; color: #555;" id="pdfEnYuksekDeneme">-</div>
+                <div class="pdf-summary-item">
+                    <div class="pdf-summary-label">En Yüksek Ort.</div>
+                    <div class="pdf-summary-value" style="color: #27ae60;" id="pdfEnYuksekOrt">-</div>
+                    <div class="pdf-summary-sub" id="pdfEnYuksekDeneme">-</div>
                 </div>
-                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #ddd;">
-                    <div style="font-size: 12px; color: #666;">En Düşük Ortalama</div>
-                    <div style="font-size: 20px; font-weight: bold; color: #c0392b;" id="pdfEnDusukOrt">-</div>
-                    <div style="font-size: 12px; color: #555;" id="pdfEnDusukDeneme">-</div>
+                <div class="pdf-summary-item">
+                    <div class="pdf-summary-label">En Düşük Ort.</div>
+                    <div class="pdf-summary-value" style="color: #c0392b;" id="pdfEnDusukOrt">-</div>
+                    <div class="pdf-summary-sub" id="pdfEnDusukDeneme">-</div>
                 </div>
             </div>
         </div>
 
-        <div class="report-section">
-            <h2>📈 Son 3 Denemede Yükselişte</h2>
-            <ul style="padding-left: 20px; font-size: 13px;" id="pdfYukselisListesi"></ul>
+        <!-- 2. Sırada Yan Yana Tablolar -->
+        <div class="pdf-tables-grid">
+            <div class="pdf-table-container">
+                <h3>Son Yapılan Deneme Sıralaması</h3>
+                <table id="pdfSonDenemeTablosu">
+                    <thead><tr><th>Sıra</th><th>Adı Soyadı</th><th>Net</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="pdf-table-container">
+                <h3>Tüm Zamanlar Sıralaması</h3>
+                <table id="pdfGenelSiralamaTablosu">
+                    <thead><tr><th>Sıra</th><th>Adı Soyadı</th><th>Ort.</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
         </div>
 
-        <div class="report-section">
-            <h2>📉 Son 3 Denemede Düşüşte</h2>
-            <ul style="padding-left: 20px; font-size: 13px;" id="pdfDususListesi"></ul>
-        </div>
-
-        <div class="report-section">
-            <h2>🏆 Son Yapılan Deneme Sıralaması</h2>
-            <table id="pdfSonDenemeTablosu">
-                <thead><tr><th>Sıra</th><th>Adı Soyadı</th><th>Net</th></tr></thead>
-                <tbody></tbody>
-            </table>
-        </div>
-
-        <div class="report-section">
-            <h2>📅 Tüm Zamanlar Sıralaması</h2>
-            <table id="pdfGenelSiralamaTablosu">
-                <thead><tr><th>Sıra</th><th>Adı Soyadı</th><th>Ort.</th></tr></thead>
-                <tbody></tbody>
-            </table>
+        <!-- 3. Sırada Trendler -->
+        <div class="pdf-section">
+            <h2>📈 Trend Analizi</h2>
+            <div class="pdf-trends-grid">
+                <div class="pdf-trend-box" style="border-color: #2ecc71; background-color: #f0fdf4;">
+                    <div class="pdf-trend-title" style="color: #27ae60;">Son 3 Denemede Yükselişte</div>
+                    <ul class="pdf-trend-list" id="pdfYukselisListesi"></ul>
+                </div>
+                <div class="pdf-trend-box" style="border-color: #e74c3c; background-color: #fdf0f0;">
+                    <div class="pdf-trend-title" style="color: #c0392b;">Son 3 Denemede Düşüşte</div>
+                    <ul class="pdf-trend-list" id="pdfDususListesi"></ul>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -564,12 +594,11 @@
         element.style.display = 'block'; // Geçici olarak görünür yap
 
         const opt = {
-            margin: [0.5, 0.5, 0.5, 0.5], 
+            margin: [0.3, 0.3, 0.3, 0.3], // Kenarlardan 0.3 inç boşluk
             filename: 'Sinif-Ozet-Raporu.pdf',
             image: { type: 'jpeg', quality: 0.98 },
             html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
-            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
-            pagebreak: { mode: ['css', 'legacy'] } // CSS'e göre sayfa kırma
+            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
         };
         
         html2pdf().set(opt).from(element).save().then(() => {
@@ -599,7 +628,6 @@
         const checkboxes = document.querySelectorAll('.modal-checkbox:checked');
         if (checkboxes.length === 0) { alert("Lütfen en az bir öğrenci seçin."); return; }
 
-        // Her öğrenci için yeni bir sekmede ogrenci.html?print=true açıyoruz
         checkboxes.forEach(cb => {
             const studentId = cb.value;
             window.open(`ogrenci.html?id=${studentId}&print=true`, '_blank');
