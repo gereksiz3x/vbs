@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deneme Sonuç Sistemi</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- PDF Kütüphaneleri -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
     <style>
         :root {
             --primary: #4361ee;
@@ -25,90 +28,91 @@
             justify-content: center; 
         }
         
-        .container { width: 100%; max-width: 1000px; background: white; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); overflow: hidden; }
+        .container { width: 100%; max-width: 1000px; background: white; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); overflow: hidden; position: relative; }
         
-        .header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 25px 20px; text-align: center; }
+        .header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 25px 20px; text-align: center; position: relative; }
         .header h1 { font-size: 1.8rem; margin-bottom: 8px; }
         .header p { font-size: 1rem; opacity: 0.8; }
         
-        .content { padding: 25px; display: flex; flex-direction: column; gap: 25px; }
-        
-        .student-name { font-size: 1.6rem; font-weight: 700; color: var(--secondary); text-align: center; margin-bottom: 10px; }
+        /* PDF BUTONU */
+        .pdf-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .pdf-btn:hover { background: #f1f3f5; transform: translateY(-2px); }
 
-        .section-card { border-radius: 12px; padding: 20px; margin-bottom: 15px; }
+        .content { padding: 25px; display: flex; flex-direction: column; gap: 20px; }
+        
+        .student-name { font-size: 1.6rem; font-weight: 700; color: var(--secondary); text-align: center; margin-bottom: 5px; }
+
+        .section-card { border-radius: 12px; padding: 15px; margin-bottom: 10px; }
         
         .latest-exam-card { background-color: #f0f7ff; border: 2px solid #bbdefb; }
-        .latest-exam-card .section-title { color: #1565c0; font-size: 1.2rem; font-weight: 600; margin-bottom: 15px; border-bottom: 2px solid #90caf9; padding-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .latest-exam-card .section-title { color: #1565c0; font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; border-bottom: 2px solid #90caf9; padding-bottom: 6px; display: flex; align-items: center; gap: 8px; }
         
         .general-status-card { background-color: #fffde7; border: 2px solid #fff59d; }
-        .general-status-card .section-title { color: #f57f17; font-size: 1.2rem; font-weight: 600; margin-bottom: 15px; border-bottom: 2px solid #fff176; padding-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .general-status-card .section-title { color: #f57f17; font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; border-bottom: 2px solid #fff176; padding-bottom: 6px; display: flex; align-items: center; gap: 8px; }
 
-        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-        .general-stats-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .general-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         
-        .stat-item { background: white; padding: 15px 10px; border-radius: 10px; text-align: center; border: 1px solid #e0e0e0; box-shadow: 0 2px 5px rgba(0,0,0,0.02); display: flex; flex-direction: column; justify-content: center; }
-        .stat-label { font-size: 0.8rem; color: #6c757d; margin-bottom: 8px; font-weight: 600; line-height: 1.2; }
-        .stat-value { font-size: 1.3rem; font-weight: bold; color: var(--primary); }
+        .stat-item { background: white; padding: 10px; border-radius: 8px; text-align: center; border: 1px solid #e0e0e0; display: flex; flex-direction: column; justify-content: center; }
+        .stat-label { font-size: 0.75rem; color: #6c757d; margin-bottom: 5px; font-weight: 600; line-height: 1.2; }
+        .stat-value { font-size: 1.2rem; font-weight: bold; color: var(--primary); }
         
-        .ai-box { margin-top: 15px; background: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 100%); border-left: 5px solid var(--primary); padding: 15px; border-radius: 8px; font-size: 0.95rem; line-height: 1.5; color: #333; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .ai-box { margin-top: 12px; background: linear-gradient(135deg, #f3e7e9 0%, #e3eeff 100%); border-left: 5px solid var(--primary); padding: 12px; border-radius: 8px; font-size: 0.9rem; line-height: 1.4; color: #333; }
         .ai-box strong { color: var(--primary); }
 
-        .card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border); }
-        .card-title { color: var(--primary); font-size: 1.2rem; margin-bottom: 15px; font-weight: 600; border-bottom: 2px solid var(--light); padding-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .card { background: white; border-radius: 12px; padding: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+        .card-title { color: var(--primary); font-size: 1.1rem; margin-bottom: 12px; font-weight: 600; border-bottom: 2px solid var(--light); padding-bottom: 8px; display: flex; align-items: center; gap: 8px; }
         
         .table-responsive { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-        th, td { padding: 12px; text-align: center; border-bottom: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th, td { padding: 8px; text-align: center; border-bottom: 1px solid var(--border); }
         th { background: var(--primary); color: white; font-weight: 600; }
         tr:nth-child(even) { background: var(--light); }
         
-        .btn-show-all { display: block; width: 100%; padding: 12px; margin-top: 15px; background: #e3f2fd; color: var(--primary); border: 1px solid #bbdefb; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
-        .btn-show-all:hover { background: #bbdefb; }
+        .chart-container { position: relative; height: 220px; width: 100%; }
 
-        .chart-container { position: relative; height: 300px; width: 100%; }
-        .loading { text-align: center; padding: 40px; font-size: 1.2rem; color: var(--primary); font-weight: bold; }
-        .error-box { background: #f8d7da; color: #721c24; padding: 30px; border-radius: 10px; text-align: center; }
-        
         @media (max-width: 900px) {
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
             .general-stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
-        @media (max-width: 500px) {
-            th, td { padding: 10px 5px; font-size: 0.8rem; }
-            .header h1 { font-size: 1.4rem; }
-            .chart-container { height: 250px; }
-            .stat-value { font-size: 1.2rem; }
-            .stat-label { font-size: 0.75rem; }
+        @media (max-width: 600px) {
+            .pdf-btn { position: relative; top: 0; right: 0; margin: 10px auto; width: 100%; justify-content: center; }
+            .header { padding: 15px; }
+            th, td { padding: 6px 4px; font-size: 0.75rem; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="container" id="pdf-alani">
         <div class="header">
+            <button class="pdf-btn" onclick="pdfIndir()">📥 PDF İndir</button>
             <h1>Deneme Sonuç Sistemi</h1>
             <p>Detaylı performans ve gelişim analizi</p>
         </div>
 
         <div class="content">
-            <div class="card" id="infoCard" style="padding-bottom: 15px;">
-                <div class="student-name" id="studentNameDisplay"></div>
-                
-                <div class="section-card latest-exam-card" id="latestExamContainer">
-                    <div class="section-title">🎯 Son Deneme Detayları <span id="latestExamName"></span></div>
-                    <div class="stats-grid" id="latestStatsGrid"></div>
-                    
-                    <div class="ai-box" id="aiCommentBox" style="display: none;">
-                        <strong>🤖 Değerlendirme:</strong> <span id="aiCommentText"></span>
-                    </div>
-                </div>
-
-                <div class="section-card general-status-card" id="generalStatusContainer">
-                    <div class="section-title">📊 Genel Durum (Tüm Denemeler)</div>
-                    <div class="general-stats-grid" id="generalStatsGrid"></div>
-                </div>
+            <div id="studentInfo">
+                <div style="text-align:center; padding:20px;">Yükleniyor...</div>
             </div>
 
-            <div class="card" id="historyCard">
+            <div class="card" id="historyCard" style="display:none;">
                 <div class="card-title">📅 Geçmiş Denemeler</div>
                 <div class="table-responsive">
                     <table>
@@ -124,11 +128,10 @@
                         <tbody id="examHistoryBody"></tbody>
                     </table>
                 </div>
-                <button class="btn-show-all" id="btnShowAll" onclick="showAllExams()" style="display: none;">Tümünü Gör</button>
             </div>
 
-            <div class="card" id="chartCard">
-                <div class="card-title">📈 Net Değişim Grafiği (Tüm Denemeler)</div>
+            <div class="card" id="chartCard" style="display:none;">
+                <div class="card-title">📈 Net Değişim Grafiği</div>
                 <div class="chart-container">
                     <canvas id="scoreChart"></canvas>
                 </div>
@@ -139,12 +142,10 @@
     <script>
     const urlParams = new URLSearchParams(window.location.search);
     const studentId = urlParams.get('id');
-    let globalData = null; 
     let tumSinifVerileri = []; 
 
     const sinifListesi = ["145","157","371","462","562","752","756","801","811","853","893","981","1023","1076","1142"];
 
-    // İSİM DÜZELTİCİ FONKSİYON (Sert, Ece -> Ece Sert)
     function formatName(name) {
         if (name && name.includes(',')) {
             const parts = name.split(',');
@@ -154,9 +155,7 @@
     }
 
     if (!studentId) {
-        document.getElementById('infoCard').innerHTML = `<div class="error-box"><h3>Hata</h3><p>Lütfen geçerli bir öğrenci numarası girin.</p></div>`;
-        document.getElementById('historyCard').style.display = 'none';
-        document.getElementById('chartCard').style.display = 'none';
+        document.getElementById('studentInfo').innerHTML = `<div style="color:red; text-align:center; padding:30px;">Hata: Öğrenci numarası bulunamadı.</div>`;
     } else {
         verileriYukle();
     }
@@ -174,14 +173,10 @@
             const data = tumSinifVerileri.find(v => v !== null && String(v.id) === studentId);
 
             if (!data || !data.exams || data.exams.length === 0) {
-                document.getElementById('infoCard').innerHTML = `<div class="error-box"><h3>Veri Yok</h3><p>Bu öğrenciye ait henüz girilmiş bir sonuç bulunmuyor.</p></div>`;
-                document.getElementById('historyCard').style.display = 'none';
-                document.getElementById('chartCard').style.display = 'none';
+                document.getElementById('studentInfo').innerHTML = `<div style="color:red; text-align:center; padding:30px;">Bu öğrenciye ait veri bulunmuyor.</div>`;
                 return;
             }
 
-            globalData = data;
-            
             const ortalamalar = tumSinifVerileri.filter(v => v !== null && v.exams && v.exams.length > 0).map(v => {
                 const toplam = v.exams.reduce((sum, e) => sum + e.score, 0);
                 return { id: String(v.id), name: v.name, ortalama: toplam / v.exams.length };
@@ -206,17 +201,15 @@
             const maxDeneme = Math.max(...tumSinifVerileri.filter(v => v !== null && v.exams).map(v => v.exams.length));
 
             displayStudentInfo(data, ogrOrtalama, genelSiralama, genelToplamOgrenci, sinifGenelOrtalamasi, maxDeneme);
-            displayExamHistory(data, 5);
-            
-            if (data.exams.length > 5) {
-                document.getElementById('btnShowAll').style.display = 'block';
-            }
-
+            displayExamHistory(data);
             createChart(data);
+
+            document.getElementById('historyCard').style.display = 'block';
+            document.getElementById('chartCard').style.display = 'block';
 
         } catch (error) {
             console.error(error);
-            document.getElementById('infoCard').innerHTML = `<div class="error-box"><h3>Kayıt Bulunamadı</h3><p>Veri çekilirken bir hata oluştu.</p></div>`;
+            document.getElementById('studentInfo').innerHTML = `<div style="color:red; text-align:center; padding:30px;">Veri çekilirken hata oluştu.</div>`;
         }
     }
 
@@ -238,13 +231,6 @@
         const sira = girenler.findIndex(o => o.score === ogrScore) + 1; 
 
         return { rank: sira, avg: ortalama.toFixed(2), total: girenler.length };
-    }
-
-    function showAllExams() {
-        if (globalData) {
-            displayExamHistory(globalData, globalData.exams.length);
-            document.getElementById('btnShowAll').style.display = 'none'; 
-        }
     }
 
     function generateAIComment(data, latestExam, previousExam, hesaplananOrt) {
@@ -282,13 +268,9 @@
     }
 
     function displayStudentInfo(data, ogrOrtalama, genelSiralama, genelToplamOgrenci, sinifGenelOrtalamasi, maxDeneme) {
-        // İSİM DÜZELTİCİ BURADA KULLANILIYOR
-        document.getElementById('studentNameDisplay').innerText = formatName(data.name);
-        
+        const infoDiv = document.getElementById('studentInfo');
         const latest = data.exams[0];
         const previous = data.exams[1]; 
-        
-        document.getElementById('latestExamName').innerText = `(${latest.examName})`;
         
         const hesaplanan = gecmisDenemeHesapla(latest.examName, latest.score);
         
@@ -316,82 +298,88 @@
         }
 
         let genelSiralamaText = genelSiralama ? genelSiralama : '-';
-
-        // SORU SAYISI ARTIK DİREKT ÇEKİLİYOR (80 VARSAYILANI KALDIRILDI)
         const gosterilecekSoruSayisi = latest.totalQuestions ? latest.totalQuestions : '-';
 
-        document.getElementById('latestStatsGrid').innerHTML = `
-            <div class="stat-item">
-                <div class="stat-label">Net</div>
-                <div class="stat-value">${latest.score}</div>
+        infoDiv.innerHTML = `
+            <div class="student-name">${formatName(data.name)}</div>
+            
+            <div class="section-card latest-exam-card" id="latestExamContainer">
+                <div class="section-title">🎯 Son Deneme Detayları (${latest.examName})</div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">Net</div>
+                        <div class="stat-value">${latest.score}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Soru Sayısı</div>
+                        <div class="stat-value">${gosterilecekSoruSayisi}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Başarı Yüzdesi</div>
+                        <div class="stat-value" style="color: var(--success);">${yuzde}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">En İyi Net (Rekor)</div>
+                        <div class="stat-value" style="color: #f72585;">${kisiselRekor}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Sınıf Ortalaması</div>
+                        <div class="stat-value" style="color: var(--warning);">${gosterilecekOrt !== null ? gosterilecekOrt : '-'}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Deneme Sırası</div>
+                        <div class="stat-value">${gosterilecekSira !== null ? gosterilecekSira : '-'}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Katılan Öğrenci</div>
+                        <div class="stat-value">${gosterilecekKatilim !== null ? gosterilecekKatilim : '-'}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Net Değişimi</div>
+                        <div class="stat-value" style="color: ${netDegisimRenk};">${netDegisimText}</div>
+                    </div>
+                </div>
+                <div class="ai-box">
+                    <strong>🤖 Değerlendirme:</strong> ${generateAIComment(data, latest, previous, gosterilecekOrt)}
+                </div>
             </div>
-            <div class="stat-item">
-                <div class="stat-label">Soru Sayısı</div>
-                <div class="stat-value">${gosterilecekSoruSayisi}</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">Başarı Yüzdesi</div>
-                <div class="stat-value" style="color: var(--success);">${yuzde}</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">En İyi Net (Rekor)</div>
-                <div class="stat-value" style="color: #f72585;">${kisiselRekor}</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">Sınıf Ortalaması</div>
-                <div class="stat-value" style="color: var(--warning);">${gosterilecekOrt !== null ? gosterilecekOrt : '-'}</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">Deneme Sırası</div>
-                <div class="stat-value">${gosterilecekSira !== null ? gosterilecekSira : '-'}</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">Katılan Öğrenci</div>
-                <div class="stat-value">${gosterilecekKatilim !== null ? gosterilecekKatilim : '-'}</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">Net Değişimi</div>
-                <div class="stat-value" style="color: ${netDegisimRenk};">${netDegisimText}</div>
+
+            <div class="section-card general-status-card">
+                <div class="section-title">📊 Genel Durum (Tüm Denemeler)</div>
+                <div class="general-stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">Toplam Deneme Sayısı</div>
+                        <div class="stat-value" style="font-size: 1.3rem;">${maxDeneme}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Öğrencinin Katıldığı</div>
+                        <div class="stat-value" style="font-size: 1.3rem;">${data.exams.length}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Sınıfın Genel Ort.</div>
+                        <div class="stat-value" style="font-size: 1.3rem; color: #6a4c93;">${sinifGenelOrtalamasi}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Öğrencinin Genel Ort.</div>
+                        <div class="stat-value" style="font-size: 1.3rem; color: var(--success);">${ogrOrtalama}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Sınıf Mevcudu</div>
+                        <div class="stat-value" style="font-size: 1.3rem;">${genelToplamOgrenci}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Genel Sıralaması</div>
+                        <div class="stat-value" style="font-size: 1.3rem;">${genelSiralamaText}</div>
+                    </div>
+                </div>
             </div>
         `;
-
-        document.getElementById('generalStatsGrid').innerHTML = `
-            <div class="stat-item">
-                <div class="stat-label">Toplam Deneme Sayısı</div>
-                <div class="stat-value" style="font-size: 1.5rem;">${maxDeneme}</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">Öğrencinin Katıldığı Deneme</div>
-                <div class="stat-value" style="font-size: 1.5rem;">${data.exams.length}</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">Sınıfın Genel Ortalaması</div>
-                <div class="stat-value" style="font-size: 1.5rem; color: #6a4c93;">${sinifGenelOrtalamasi}</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">Öğrencinin Genel Ortalaması</div>
-                <div class="stat-value" style="font-size: 1.5rem; color: var(--success);">${ogrOrtalama}</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">Sınıf Mevcudu</div>
-                <div class="stat-value" style="font-size: 1.5rem;">${genelToplamOgrenci}</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label">Öğrencinin Genel Sıralaması</div>
-                <div class="stat-value" style="font-size: 1.5rem;">${genelSiralamaText}</div>
-            </div>
-        `;
-
-        const aiComment = generateAIComment(data, latest, previous, gosterilecekOrt);
-        document.getElementById('aiCommentText').innerText = aiComment;
-        document.getElementById('aiCommentBox').style.display = 'block';
     }
 
-    function displayExamHistory(data, limit) {
+    function displayExamHistory(data) {
         const tbody = document.getElementById('examHistoryBody');
         tbody.innerHTML = '';
-
-        const examsToShow = data.exams.slice(0, limit);
+        const examsToShow = data.exams.slice(0, 5);
 
         examsToShow.forEach((exam) => {
             const hesaplanan = gecmisDenemeHesapla(exam.examName, exam.score);
@@ -426,14 +414,14 @@
                     data: scores,
                     borderColor: '#4361ee',
                     backgroundColor: 'rgba(67, 97, 238, 0.1)',
-                    borderWidth: 3,
+                    borderWidth: 2,
                     tension: 0.3,
                     fill: true,
                     pointBackgroundColor: '#4361ee',
                     pointBorderColor: '#fff',
-                    pointBorderWidth: 2,
-                    pointRadius: 5,
-                    pointHoverRadius: 7
+                    pointBorderWidth: 1,
+                    pointRadius: 3,
+                    pointHoverRadius: 5
                 }]
             },
             options: {
@@ -445,6 +433,26 @@
                     x: { grid: { display: false } }
                 }
             }
+        });
+    }
+
+    // PDF İNDİRME FONKSİYONU
+    function pdfIndir() {
+        const element = document.getElementById('pdf-alani');
+        const opt = {
+            margin: 0,
+            filename: 'Deneme-Sonuc-Belgesi.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+        };
+        
+        // Butonu geçici olarak gizle
+        document.querySelector('.pdf-btn').style.display = 'none';
+        
+        html2pdf().set(opt).from(element).save().then(() => {
+            // İşlem bitince butonu geri getir
+            document.querySelector('.pdf-btn').style.display = 'flex';
         });
     }
     </script>
