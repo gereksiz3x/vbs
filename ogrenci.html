@@ -18,16 +18,8 @@
             --border: #dee2e6;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); min-height: 100vh; padding: 20px; display: flex; justify-content: center; }
         
-        body { 
-            background: linear-gradient(135deg, #1e293b 0%, #334155 100%); 
-            min-height: 100vh; 
-            padding: 20px; 
-            display: flex; 
-            justify-content: center; 
-        }
-        
-        /* EKRANDA GÖRÜNEN NORMAL TASARIM */
         .container { width: 100%; max-width: 1000px; background: white; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); overflow: hidden; position: relative; }
         .header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 25px 20px; text-align: center; position: relative; }
         .header h1 { font-size: 1.8rem; margin-bottom: 8px; }
@@ -59,17 +51,16 @@
         .btn-show-all:hover { background: #bbdefb; }
         .chart-container { position: relative; height: 220px; width: 100%; }
 
-        /* SADECE PDF İÇİN GİZLİ ALAN (Öğretmen panelindeki gibi) */
+        /* PDF İÇİN GİZLİ ALAN (Artık görünür ama beyaz katmanla kapatılacak) */
         #pdf-report-area {
             position: absolute;
-            left: -9999px;
-            top: 0;
-            width: 800px;
+            top: 0; left: 0;
+            width: 100%;
             background: white;
             color: #333;
-            font-family: 'Segoe UI', Arial, sans-serif;
             padding: 20px;
-            display: block;
+            display: none; /* Başlangıçta gizli */
+            z-index: 9998;
         }
         
         #pdf-report-area .report-header { text-align: center; margin-bottom: 10px; }
@@ -90,6 +81,31 @@
         .pdf-table-container th { background-color: #e3f2fd; color: #1e3c72; font-weight: bold; }
         .pdf-table-container td:nth-child(2) { text-align: left; }
         .pdf-table-container tr:nth-child(even) { background-color: #fafafa; }
+
+        /* BEYAZ KAPLAMA (Yükleniyor ekranı) */
+        #loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: #4361ee;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        #loading-overlay.active { display: flex; }
+        .spinner {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #4361ee;
+            border-radius: 50%;
+            width: 60px; height: 60px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
         @media (max-width: 900px) {
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -152,6 +168,12 @@
         </div>
 
         <div id="pdfStudentInfo"></div>
+    </div>
+
+    <!-- BEYAZ YÜKLEME KATMANI -->
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        PDF Hazırlanıyor, Lütfen Bekleyin...
     </div>
 
     <script>
@@ -455,14 +477,21 @@
         });
     }
 
-    // PDF İNDİR (Öğretmen panelindeki gibi doğrudan, önizlemesiz)
+    // PDF İNDİR (Beyaz katman ile görünürlüğü kapatarak)
     function pdfIndir() {
+        const loadingOverlay = document.getElementById('loading-overlay');
         const element = document.getElementById('pdf-report-area');
+        const btn = document.querySelector('.pdf-btn');
         
         // Butonu gizle
-        document.querySelector('.pdf-btn').style.display = 'none';
+        btn.style.display = 'none';
+        // Yükleme katmanını göster
+        loadingOverlay.classList.add('active');
+        
+        // PDF alanını görünür yap (arkada kalsın)
+        element.style.display = 'block';
 
-        // PDF'te olması gereken tablo ve grafiği buraya ekle
+        // Tablo ve grafikleri buraya ekle
         const historyTable = document.createElement('div');
         historyTable.className = 'pdf-section pdf-history-section';
         historyTable.innerHTML = `
@@ -485,7 +514,6 @@
         });
         element.appendChild(historyTable);
 
-        // Grafik
         const chartClone = document.createElement('div');
         chartClone.className = 'pdf-section pdf-chart-section';
         chartClone.innerHTML = `<h2>Net Değişim Grafiği</h2><div style="width:100%; height:180px;"><canvas id="pdfScoreChart"></canvas></div>`;
@@ -517,12 +545,16 @@
         };
         
         html2pdf().set(opt).from(element).save().then(() => {
-            // İşlem bitince temizle ve butonu geri getir
+            // İşlem bitince katmanı gizle, butonu geri getir, alanı temizle
+            loadingOverlay.classList.remove('active');
+            element.style.display = 'none';
+            
             const tbl = element.querySelector('.pdf-history-section');
             if(tbl) tbl.remove();
             const chart = element.querySelector('.pdf-chart-section');
             if(chart) chart.remove();
-            document.querySelector('.pdf-btn').style.display = 'flex';
+            
+            btn.style.display = 'flex';
         });
     }
     </script>
