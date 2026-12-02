@@ -99,16 +99,24 @@
             th, td { padding: 6px 4px; font-size: 0.75rem; }
         }
 
-        /* PDF YAZDIRMA İÇİN ÖZEL AYARLAR */
+        /* PDF İÇİN AGRESİF KÜÇÜLTME AYARLARI */
+        .pdf-mode { padding: 0 !important; }
         .pdf-mode .btn-show-all { display: none !important; }
-        .pdf-mode .chart-container { height: 180px !important; }
         .pdf-mode .header { padding: 10px !important; }
-        .pdf-mode .header h1 { font-size: 1.4rem; }
-        .pdf-mode .content { padding: 10px; gap: 10px; }
-        .pdf-mode .card { padding: 10px; }
-        .pdf-mode .section-card { padding: 10px; margin-bottom: 5px; }
-        .pdf-mode .stat-item { padding: 5px; }
-        .pdf-mode th, .pdf-mode td { padding: 4px 2px; font-size: 0.75rem; }
+        .pdf-mode .header h1 { font-size: 1.2rem; }
+        .pdf-mode .header p { font-size: 0.8rem; }
+        .pdf-mode .content { padding: 5px !important; gap: 5px !important; }
+        .pdf-mode .card { padding: 8px !important; margin-bottom: 5px !important; border: none; box-shadow: none; }
+        .pdf-mode .card-title { font-size: 0.9rem; padding-bottom: 4px; margin-bottom: 5px; }
+        .pdf-mode .student-name { font-size: 1.2rem; margin-bottom: 2px; }
+        .pdf-mode .section-card { padding: 8px !important; margin-bottom: 5px !important; }
+        .pdf-mode .section-title { font-size: 0.9rem; margin-bottom: 5px; padding-bottom: 2px; }
+        .pdf-mode .stat-item { padding: 4px !important; }
+        .pdf-mode .stat-label { font-size: 0.65rem; margin-bottom: 2px; }
+        .pdf-mode .stat-value { font-size: 0.9rem; }
+        .pdf-mode .ai-box { padding: 5px !important; font-size: 0.75rem; margin-top: 5px; }
+        .pdf-mode th, .pdf-mode td { padding: 3px 2px !important; font-size: 0.7rem; }
+        .pdf-mode .chart-container { height: 150px !important; margin-top: 5px; }
     </style>
 </head>
 <body>
@@ -125,7 +133,8 @@
             </div>
 
             <div class="card" id="historyCard" style="display:none;">
-                <div class="card-title">📅 Geçmiş Denemeler</div>
+                <!-- Başlık değiştirildi -->
+                <div class="card-title">📅 Son 5 Deneme</div>
                 <div class="table-responsive">
                     <table>
                         <thead>
@@ -140,7 +149,6 @@
                         <tbody id="examHistoryBody"></tbody>
                     </table>
                 </div>
-                <!-- Butonu geri getirdik -->
                 <button class="btn-show-all" id="btnShowAll" onclick="showAllExams()" style="display: none;">Tümünü Gör</button>
             </div>
 
@@ -157,7 +165,7 @@
     const urlParams = new URLSearchParams(window.location.search);
     const studentId = urlParams.get('id');
     let tumSinifVerileri = []; 
-    let globalData = null; // Tümünü gör için veriyi sakla
+    let globalData = null; 
 
     const sinifListesi = ["145","157","371","462","562","752","756","801","811","853","893","981","1023","1076","1142"];
 
@@ -218,7 +226,7 @@
             const maxDeneme = Math.max(...tumSinifVerileri.filter(v => v !== null && v.exams).map(v => v.exams.length));
 
             displayStudentInfo(data, ogrOrtalama, genelSiralama, genelToplamOgrenci, sinifGenelOrtalamasi, maxDeneme);
-            displayExamHistory(data, 5); // Varsayılan olarak 5 göster
+            displayExamHistory(data, 5); 
             
             if (data.exams.length > 5) {
                 document.getElementById('btnShowAll').style.display = 'block';
@@ -259,6 +267,7 @@
         if (globalData) {
             displayExamHistory(globalData, globalData.exams.length);
             document.getElementById('btnShowAll').style.display = 'none'; 
+            // Tümü görününce başlığı değiştirebiliriz ama şimdilik sabit kalsın.
         }
     }
 
@@ -405,7 +414,6 @@
         `;
     }
 
-    // Limiti parametre olarak alacak şekilde güncellendi
     function displayExamHistory(data, limit) {
         const tbody = document.getElementById('examHistoryBody');
         tbody.innerHTML = '';
@@ -466,28 +474,28 @@
         });
     }
 
-    // PDF İNDİRME FONKSİYONU GÜNCELLENDİ
     function pdfIndir() {
         const element = document.getElementById('pdf-alani');
         
         // Butonu gizle
         document.querySelector('.pdf-btn').style.display = 'none';
         
-        // PDF modunu aç (CSS'i küçültmek için)
+        // PDF modunu aç
         element.classList.add('pdf-mode');
 
-        // Tabloyu son 5 denemeye sabitle (eğer tümünü gör açıksa eski haline getir)
+        // Tabloyu son 5 denemeye sabitle
         if (globalData) {
             displayExamHistory(globalData, 5);
         }
 
         const opt = {
-            margin: [0.2, 0.2, 0.2, 0.2], // Kenar boşlukları küçültüldü
+            margin: [0, 0, 0, 0], // Kenar boşluğunu sıfırladık ki taşmasın
             filename: 'Deneme-Sonuc-Belgesi.pdf',
             image: { type: 'jpeg', quality: 0.98 },
             html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
             jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
-            pagebreak: { mode: ['css', 'legacy'] }
+            // KRİTİK AYAR: Sayfa bölünmesini engelle ve sığdır
+            pagebreak: { mode: ['avoid-all'] }
         };
         
         html2pdf().set(opt).from(element).save().then(() => {
@@ -495,7 +503,6 @@
             document.querySelector('.pdf-btn').style.display = 'flex';
             element.classList.remove('pdf-mode');
             
-            // Eğer Tümünü Gör butonu varsa geri getir
             if (globalData && globalData.exams.length > 5) {
                 document.getElementById('btnShowAll').style.display = 'block';
             }
