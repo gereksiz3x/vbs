@@ -59,7 +59,7 @@
         .btn-show-all:hover { background: #bbdefb; }
         .chart-container { position: relative; height: 220px; width: 100%; }
 
-        /* SADECE PDF İÇİN GİZLİ ALAN - ARTIK GÖRÜNMEZ AMA DOM'DA */
+        /* SADECE PDF İÇİN GİZLİ ALAN (Ekran dışında, görünmez) */
         #pdf-report-area {
             position: absolute;
             left: -9999px;
@@ -69,10 +69,7 @@
             color: #333;
             font-family: 'Segoe UI', Arial, sans-serif;
             padding: 20px;
-            display: block; /* Görünür yapıyoruz ki kütüphane okuyabilsin */
-            opacity: 0; /* Ama şeffaf yapıyoruz */
-            pointer-events: none;
-            z-index: -1;
+            display: block;
         }
         
         #pdf-report-area .report-header { text-align: center; margin-bottom: 10px; }
@@ -94,6 +91,20 @@
         .pdf-table-container th { background-color: #e3f2fd; color: #1e3c72; font-weight: bold; }
         .pdf-table-container td:nth-child(2) { text-align: left; }
         .pdf-table-container tr:nth-child(even) { background-color: #fafafa; }
+
+        /* YÜKLENİYOR EKRANI */
+        #loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
 
         @media (max-width: 900px) {
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -157,6 +168,9 @@
 
         <div id="pdfStudentInfo"></div>
     </div>
+
+    <!-- YÜKLENİYOR EKRANI -->
+    <div id="loading-overlay">PDF Oluşturuluyor, Lütfen Bekleyin...</div>
 
     <script>
     const urlParams = new URLSearchParams(window.location.search);
@@ -455,9 +469,20 @@
     }
 
     function pdfIndir() {
+        // Yükleniyor ekranını aç
+        const overlay = document.getElementById('loading-overlay');
+        overlay.style.display = 'flex';
+
+        // PDF alanını doldur (Önceki eklenen geçici alanları temizle)
         const element = document.getElementById('pdf-report-area');
         
-        // PDF alanındaki tabloyu doldur (Sadece son 5 deneme)
+        // Geçici tabloları temizle
+        const oldHistory = element.querySelector('.pdf-history-section');
+        if(oldHistory) oldHistory.remove();
+        const oldChart = element.querySelector('.pdf-chart-section');
+        if(oldChart) oldChart.remove();
+        
+        // Tablo
         const historyTable = document.createElement('div');
         historyTable.className = 'pdf-section pdf-history-section';
         historyTable.innerHTML = `
@@ -469,8 +494,6 @@
                 </table>
             </div>
         `;
-        
-        // Tablo verisini doldur
         const pdfTbody = historyTable.querySelector('tbody');
         const examsToShow = globalData.exams.slice(0, 5);
         examsToShow.forEach(exam => {
@@ -480,16 +503,14 @@
             const yuzde = exam.yuzde ? `%${exam.yuzde}` : '-';
             pdfTbody.innerHTML += `<tr><td>${exam.examName}</td><td>${exam.score}</td><td>${yuzde}</td><td>${gosterilecekSira}</td><td>${gosterilecekOrt}</td></tr>`;
         });
-        
         element.appendChild(historyTable);
 
-        // Grafik kopyası oluştur
+        // Grafik
         const chartClone = document.createElement('div');
         chartClone.className = 'pdf-section pdf-chart-section';
         chartClone.innerHTML = `<h2>Net Değişim Grafiği</h2><div style="width:100%; height:180px;"><canvas id="pdfScoreChart"></canvas></div>`;
         element.appendChild(chartClone);
         
-        // Grafiği yeni canvas'a çiz
         const ctx = document.getElementById('pdfScoreChart').getContext('2d');
         const exams = globalData.exams.slice().reverse(); 
         new Chart(ctx, {
@@ -515,8 +536,14 @@
             pagebreak: { mode: ['avoid-all'] }
         };
         
+        // Kütüphane çalışırken PDF alanını görünür yap (arkada kalsın diye z-index -1)
+        element.style.zIndex = '-1';
+        
         html2pdf().set(opt).from(element).save().then(() => {
-            // Eklenen geçici alanları temizle
+            // İşlem bitince temizle
+            element.style.zIndex = '';
+            overlay.style.display = 'none';
+            
             const tbl = element.querySelector('.pdf-history-section');
             if(tbl) tbl.remove();
             const chart = element.querySelector('.pdf-chart-section');
