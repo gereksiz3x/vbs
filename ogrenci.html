@@ -59,14 +59,19 @@
         .btn-show-all:hover { background: #bbdefb; }
         .chart-container { position: relative; height: 220px; width: 100%; }
 
-        /* SADECE PDF İÇİN GİZLİ ALAN (Öğretmen panelindeki gibi) */
+        /* SADECE PDF İÇİN GİZLİ ALAN - EKRAN DIŞINA TAŞINDI */
         #pdf-report-area {
-            display: none;
-            padding: 15px;
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            width: 800px; /* PDF genişliği sabit */
             background: white;
             color: #333;
             font-family: 'Segoe UI', Arial, sans-serif;
+            padding: 20px;
+            display: block; /* Ekran dışında olduğu için görünmez */
         }
+        
         #pdf-report-area .report-header { text-align: center; margin-bottom: 10px; }
         #pdf-report-area .report-header h1 { color: #1e3c72; font-size: 20px; margin: 0 0 2px 0; }
         #pdf-report-area .report-header p { color: #666; font-size: 11px; margin: 0; }
@@ -140,7 +145,7 @@
         </div>
     </div>
 
-    <!-- SADECE PDF İÇİN GİZLİ ALAN -->
+    <!-- SADECE PDF İÇİN GİZLİ ALAN (Ekran dışında) -->
     <div id="pdf-report-area">
         <div class="report-header">
             <h1>Deneme Sonuç Belgesi</h1>
@@ -451,7 +456,7 @@
         
         // PDF alanındaki tabloyu doldur (Sadece son 5 deneme)
         const historyTable = document.createElement('div');
-        historyTable.className = 'pdf-section';
+        historyTable.className = 'pdf-section pdf-history-section';
         historyTable.innerHTML = `
             <h2>Son 5 Deneme</h2>
             <div class="pdf-table-container">
@@ -461,12 +466,6 @@
                 </table>
             </div>
         `;
-        
-        // Eğer daha önce eklenmişse temizle
-        const existingTable = element.querySelector('.pdf-history-section');
-        if(existingTable) existingTable.remove();
-
-        historyTable.classList.add('pdf-history-section');
         
         // Tablo verisini doldur
         const pdfTbody = historyTable.querySelector('tbody');
@@ -481,33 +480,29 @@
         
         element.appendChild(historyTable);
 
-        // Grafik kopyası oluştur (orijinal canvas'ı kullanmak PDF'te sorun çıkarabilir)
-        const chartCanvas = document.getElementById('scoreChart');
-        if(chartCanvas) {
-            const chartClone = document.createElement('div');
-            chartClone.className = 'pdf-section pdf-chart-section';
-            chartClone.innerHTML = `<h2>Net Değişim Grafiği</h2><div style="width:100%; height:180px;"><canvas id="pdfScoreChart"></canvas></div>`;
-            element.appendChild(chartClone);
-            
-            // Grafiği yeni canvas'a çiz
-            const ctx = document.getElementById('pdfScoreChart').getContext('2d');
-            const exams = globalData.exams.slice().reverse(); 
-            new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: exams.map(e => e.examName),
-                    datasets: [{
-                        label: 'Net', data: exams.map(e => e.score),
-                        borderColor: '#4361ee', backgroundColor: 'rgba(67, 97, 238, 0.1)',
-                        borderWidth: 2, tension: 0.3, fill: true, pointRadius: 2
-                    }]
-                },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
-            });
-        }
+        // Grafik kopyası oluştur
+        const chartClone = document.createElement('div');
+        chartClone.className = 'pdf-section pdf-chart-section';
+        chartClone.innerHTML = `<h2>Net Değişim Grafiği</h2><div style="width:100%; height:180px;"><canvas id="pdfScoreChart"></canvas></div>`;
+        element.appendChild(chartClone);
+        
+        // Grafiği yeni canvas'a çiz
+        const ctx = document.getElementById('pdfScoreChart').getContext('2d');
+        const exams = globalData.exams.slice().reverse(); 
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: exams.map(e => e.examName),
+                datasets: [{
+                    label: 'Net', data: exams.map(e => e.score),
+                    borderColor: '#4361ee', backgroundColor: 'rgba(67, 97, 238, 0.1)',
+                    borderWidth: 2, tension: 0.3, fill: true, pointRadius: 2
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        });
 
-        element.style.display = 'block'; 
-
+        // PDF oluştur
         const opt = {
             margin: [0.2, 0.2, 0.2, 0.2], 
             filename: 'Deneme-Sonuc-Belgesi.pdf',
@@ -518,7 +513,6 @@
         };
         
         html2pdf().set(opt).from(element).save().then(() => {
-            element.style.display = 'none';
             // Eklenen geçici alanları temizle
             const tbl = element.querySelector('.pdf-history-section');
             if(tbl) tbl.remove();
