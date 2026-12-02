@@ -70,10 +70,18 @@
         .error { background: #f8d7da; color: #721c24; border: 2px solid #f5c6cb; display: block; }
         .info { background: #d1ecf1; color: #0c5460; border: 2px solid #bee5eb; display: block; }
 
+        /* Tablo Hücrelerinde İsimler Sola Hizalı */
         .mini-card { border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); overflow: hidden; border: 2px solid #1e3c72; }
         .theme-blue .mini-card-header { background: #1e3c72; color: white; padding: 12px; font-weight: bold; font-size: 14px; text-align: center; }
-        .theme-blue .mini-table th { background: #d6eaf8; color: #154360; padding: 8px; text-align: center; border-bottom: 2px solid #aed6f1; }
+        .theme-blue .mini-table th { background: #d6eaf8; color: #154360; padding: 8px; border-bottom: 2px solid #aed6f1; text-align: center; }
         .theme-blue .mini-table td { padding: 8px; border-bottom: 1px solid #aed6f1; color: #2c3e50; background: #fbfcfc; text-align: center; }
+        
+        /* Ortadaki sütunu (Ad Soyad) sola yaslamak için özel sınıf */
+        .theme-blue .mini-table td:nth-child(2), 
+        .theme-blue .mini-table th:nth-child(2) { 
+            text-align: left; 
+            padding-left: 15px; 
+        }
         
         .mini-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         .mini-table tr:last-child td { border-bottom: none; }
@@ -81,8 +89,8 @@
         .token-box { border: 2px solid #f1c40f; border-radius: 10px; background: #fffdf5; padding: 15px; }
         .token-box input { width: 100%; padding: 10px; border: 2px solid #bdc3c7; border-radius: 6px; font-size: 14px; }
 
-        /* YENİ: ANALİZ KUTULARI TASARIMI */
-        .trend-container { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 10px; }
+        /* YENİ: TREND KUTULARI */
+        .trend-container { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px; }
         .trend-box { border: 2px solid #bdc3c7; border-radius: 10px; padding: 15px; background: white; }
         .trend-title { font-size: 14px; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; gap: 5px; }
         .trend-up { border-color: #2ecc71; background-color: #f0fdf4; }
@@ -124,24 +132,8 @@
                         </div>
                         <div class="input-group" style="margin-bottom:0;">
                             <label>📚 Toplam Soru Sayısı</label>
-                            <input type="number" id="soruyisiInput" placeholder="Örn: 80" oninput="tumKutulariKontrolEt()">
+                            <input type="number" id="soruSayisiInput" min="1" placeholder="Örn: 80" oninput="tumKutulariKontrolEt()">
                         </div>
-                    </div>
-                </div>
-
-                <!-- YENİ: TREND (YÜKSELİŞ/DÜŞÜŞ) ANALİZ KUTULARI -->
-                <div class="trend-container">
-                    <div class="trend-box trend-up">
-                        <div class="trend-title">📈 Son 3 Denemede Yükselişte</div>
-                        <ul class="trend-list" id="yukselisListesi">
-                            <li style="color:#7f8c8d; list-style:none; margin-left:-20px;">Yükleniyor...</li>
-                        </ul>
-                    </div>
-                    <div class="trend-box trend-down">
-                        <div class="trend-title">📉 Son 3 Denemede Düşüşte</div>
-                        <ul class="trend-list" id="dususListesi">
-                            <li style="color:#7f8c8d; list-style:none; margin-left:-20px;">Yükleniyor...</li>
-                        </ul>
                     </div>
                 </div>
 
@@ -159,6 +151,21 @@
                 </div>
 
                 <div id="sonuc" class="sonuc"></div>
+
+                <div class="trend-container">
+                    <div class="trend-box trend-up">
+                        <div class="trend-title">📈 Son 3 Denemede Yükselişte</div>
+                        <ul class="trend-list" id="yukselisListesi">
+                            <li style="color:#7f8c8d; list-style:none; margin-left:-20px;">Yükleniyor...</li>
+                        </ul>
+                    </div>
+                    <div class="trend-box trend-down">
+                        <div class="trend-title">📉 Son 3 Denemede Düşüşte</div>
+                        <ul class="trend-list" id="dususListesi">
+                            <li style="color:#7f8c8d; list-style:none; margin-left:-20px;">Yükleniyor...</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
 
             <!-- SAĞ TARAF -->
@@ -278,7 +285,7 @@
     function kontrolEt(id) {
         const input = document.getElementById(`net_${id}`);
         const checkbox = document.getElementById(`girmedi_${id}`);
-        const soruSayisi = parseFloat(document.getElementById('soruyisiInput').value);
+        const soruSayisi = parseFloat(document.getElementById('soruSayisiInput').value);
         
         let deger = input.value.trim();
         
@@ -322,7 +329,7 @@
     function formuKontrolEt() {
         const token = document.getElementById('tokenInput').value.trim();
         const denemeAdi = document.getElementById('denemeAdiInput').value.trim();
-        const soruSayisi = parseFloat(document.getElementById('soruyisiInput').value);
+        const soruSayisi = parseFloat(document.getElementById('soruSayisiInput').value);
         const btn = document.getElementById('btnOlustur');
         
         let formGecerli = true;
@@ -383,7 +390,6 @@
 
         Object.values(tumVeriler).forEach(v => {
             if(v.exams) {
-                // Son deneme tablosu için veri topla
                 const exam = v.exams.find(e => e.examName === enSonDenemeAdi);
                 if(exam && exam.score !== null) {
                     const ogrObj = sinifListesi.find(o => o.id === String(v.id));
@@ -391,21 +397,17 @@
                     sonDenemeNetleri.push({ name: displayName, score: exam.score });
                 }
 
-                // TREND ANALİZİ (Son 3 Deneme)
-                // Veriler yeniden eskiye doğru tutulduğu için 0=En yeni, 1=Orta, 2=En eski
                 if (v.exams.length >= 3) {
-                    const e0 = v.exams[0].score; // En yeni
-                    const e1 = v.exams[1].score; // Orta
-                    const e2 = v.exams[2].score; // En eski
+                    const e0 = v.exams[0].score; 
+                    const e1 = v.exams[1].score; 
+                    const e2 = v.exams[2].score; 
 
                     const ogrObj = sinifListesi.find(o => o.id === String(v.id));
                     const displayName = ogrObj ? ogrObj.name : v.name;
 
-                    // Art arda Yükseliş: En eski < Orta < En yeni
                     if (e2 < e1 && e1 < e0) {
                         yukselisListesi.push(displayName);
                     }
-                    // Art arda Düşüş: En eski > Orta > En yeni
                     else if (e2 > e1 && e1 > e0) {
                         dususListesi.push(displayName);
                     }
@@ -413,7 +415,6 @@
             }
         });
 
-        // Son Deneme Tablosunu Doldur
         sonDenemeNetleri.sort((a, b) => b.score - a.score);
         const sonDenemeTbody = document.getElementById('sonDenemeTablosu');
         sonDenemeTbody.innerHTML = '';
@@ -425,14 +426,12 @@
             });
         }
 
-        // Trend Kutularını Doldur
         const yukselisUL = document.getElementById('yukselisListesi');
         yukselisUL.innerHTML = yukselisListesi.length > 0 ? yukselisListesi.map(n => `<li>${n}</li>`).join('') : '<li style="color:#7f8c8d; list-style:none; margin-left:-20px;">Veri yok / Yetersiz deneme</li>';
 
         const dususUL = document.getElementById('dususListesi');
         dususUL.innerHTML = dususListesi.length > 0 ? dususListesi.map(n => `<li>${n}</li>`).join('') : '<li style="color:#7f8c8d; list-style:none; margin-left:-20px;">Veri yok / Yetersiz deneme</li>';
 
-        // Genel Sıralama Tablosunu Doldur
         let genelOrtalamalar = [];
         Object.values(tumVeriler).forEach(v => {
             if(v.exams && v.exams.length > 0) {
@@ -487,7 +486,7 @@
         const sonucDiv = document.getElementById('sonuc');
         const token = document.getElementById('tokenInput').value.trim();
         const denemeAdi = document.getElementById('denemeAdiInput').value.trim();
-        const toplamSoru = parseFloat(document.getElementById('soruyisiInput').value);
+        const toplamSoru = parseFloat(document.getElementById('soruSayisiInput').value);
         
         localStorage.setItem('vbs_token', token);
 
