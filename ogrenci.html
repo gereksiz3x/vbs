@@ -476,16 +476,25 @@
             </div>
         `;
 
-        // Öğrenci bilgilerini doldur
+        // Öğrenci bilgilerini doldur (8 KUTU)
         const pdfInfo = document.getElementById('pdf-student-info');
         const latest = globalData.exams[0];
         const previous = globalData.exams[1];
         const hesaplanan = gecmisDenemeHesapla(latest.examName, latest.score);
         const gosterilecekSira = latest.rank || hesaplanan.rank;
         const gosterilecekOrt = latest.classAverage || hesaplanan.avg;
+        const gosterilecekKatilim = latest.totalStudents || hesaplanan.total;
         const yuzde = latest.yuzde ? `%${latest.yuzde}` : '-';
         const allScores = globalData.exams.map(e => e.score);
         const kisiselRekor = Math.max(...allScores);
+        
+        let netDegisimText = '-';
+        if (previous) {
+            const diff = latest.score - previous.score;
+            if (diff > 0) netDegisimText = `+${diff.toFixed(2)}`;
+            else if (diff < 0) netDegisimText = `${diff.toFixed(2)}`;
+            else netDegisimText = 'Aynı';
+        }
 
         pdfInfo.innerHTML = `
             <div style="text-align:center; font-size:20px; font-weight:bold; color:#3a0ca3; margin-bottom:15px;">${formatName(globalData.name)}</div>
@@ -499,9 +508,23 @@
                     <div class="pdf-summary-item"><div class="pdf-summary-label">En İyi Net</div><div class="pdf-summary-value" style="color: #f72585;">${kisiselRekor}</div></div>
                     <div class="pdf-summary-item"><div class="pdf-summary-label">Sınıf Ortalaması</div><div class="pdf-summary-value" style="color: #ff9f1c;">${gosterilecekOrt}</div></div>
                     <div class="pdf-summary-item"><div class="pdf-summary-label">Deneme Sırası</div><div class="pdf-summary-value">${gosterilecekSira}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Katılan Öğrenci</div><div class="pdf-summary-value">${gosterilecekKatilim}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Net Değişimi</div><div class="pdf-summary-value">${netDegisimText}</div></div>
                 </div>
                 <div style="margin-top:8px; padding:10px; background:#f0f7ff; border-left:3px solid #4361ee; font-size:12px; border-radius:4px;">
                     <strong>Değerlendirme:</strong> ${generateAIComment(globalData, latest, previous, gosterilecekOrt)}
+                </div>
+            </div>
+
+            <div class="pdf-section">
+                <h2>Genel Durum (Tüm Denemeler)</h2>
+                <div class="pdf-summary-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Toplam Deneme</div><div class="pdf-summary-value">${maxDeneme}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Katıldığı Deneme</div><div class="pdf-summary-value">${globalData.exams.length}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Sınıfın Genel Ort.</div><div class="pdf-summary-value">${sinifGenelOrtalamasi}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Öğrencinin Genel Ort.</div><div class="pdf-summary-value" style="color: #2ec4b6;">${ogrOrtalama}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Sınıf Mevcudu</div><div class="pdf-summary-value">${genelToplamOgrenci}</div></div>
+                    <div class="pdf-summary-item"><div class="pdf-summary-label">Genel Sıralaması</div><div class="pdf-summary-value">${genelSiralamaText}</div></div>
                 </div>
             </div>
         `;
