@@ -59,17 +59,20 @@
         .btn-show-all:hover { background: #bbdefb; }
         .chart-container { position: relative; height: 220px; width: 100%; }
 
-        /* SADECE PDF İÇİN GİZLİ ALAN - EKRAN DIŞINA TAŞINDI */
+        /* SADECE PDF İÇİN GİZLİ ALAN - ARTIK GÖRÜNMEZ AMA DOM'DA */
         #pdf-report-area {
             position: absolute;
             left: -9999px;
             top: 0;
-            width: 800px; /* PDF genişliği sabit */
+            width: 800px; 
             background: white;
             color: #333;
             font-family: 'Segoe UI', Arial, sans-serif;
             padding: 20px;
-            display: block; /* Ekran dışında olduğu için görünmez */
+            display: block; /* Görünür yapıyoruz ki kütüphane okuyabilsin */
+            opacity: 0; /* Ama şeffaf yapıyoruz */
+            pointer-events: none;
+            z-index: -1;
         }
         
         #pdf-report-area .report-header { text-align: center; margin-bottom: 10px; }
@@ -145,7 +148,7 @@
         </div>
     </div>
 
-    <!-- SADECE PDF İÇİN GİZLİ ALAN (Ekran dışında) -->
+    <!-- SADECE PDF İÇİN GİZLİ ALAN -->
     <div id="pdf-report-area">
         <div class="report-header">
             <h1>Deneme Sonuç Belgesi</h1>
@@ -326,7 +329,7 @@
         let genelSiralamaText = genelSiralama ? genelSiralama : '-';
         const gosterilecekSoruSayisi = latest.totalQuestions ? latest.totalQuestions : '-';
 
-        // 1. EKRAN GÖRÜNÜMÜ
+        // EKRAN GÖRÜNÜMÜ
         infoDiv.innerHTML = `
             <div class="student-name">${formatName(data.name)}</div>
             <div class="section-card latest-exam-card">
@@ -356,7 +359,7 @@
             </div>
         `;
 
-        // 2. PDF GİZLİ ALAN GÖRÜNÜMÜ
+        // PDF GİZLİ ALAN GÖRÜNÜMÜ
         pdfDiv.innerHTML = `
             <div style="text-align:center; font-size:18px; font-weight:bold; color:#3a0ca3; margin-bottom:10px;">${formatName(data.name)}</div>
             
