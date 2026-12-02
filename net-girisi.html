@@ -35,7 +35,6 @@
         .left-panel { display: flex; flex-direction: column; gap: 20px; }
         .right-panel { display: flex; flex-direction: column; gap: 20px; }
 
-        /* GÜNCELLENMİŞ SINIF ÖZET KUTUSU */
         .class-summary-box { border: 2px solid #1e3c72; border-radius: 12px; background: white; padding: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
         .summary-title { color: #1e3c72; font-size: 16px; font-weight: bold; margin-bottom: 10px; text-align: center; border-bottom: 2px solid #eee; padding-bottom: 5px; }
         
@@ -45,7 +44,6 @@
         .summary-value { font-size: 16px; font-weight: bold; color: #1e3c72; }
         .summary-sub { font-size: 10px; color: #555; display: block; margin-top: 2px; }
 
-        /* TREND KUTULARI (Artık Sınıf Özeti'nin içinde) */
         .trend-container-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .trend-box-panel { border: 1px solid #ccc; border-radius: 8px; padding: 10px; }
         .trend-up-panel { border-color: #2ecc71; background-color: #f0fdf4; }
@@ -140,22 +138,23 @@
         .pdf-section { margin-bottom: 12px; }
         .pdf-section h2 { color: #1e3c72; font-size: 14px; border-bottom: 1px solid #1e3c72; padding-bottom: 3px; margin-bottom: 8px; text-transform: uppercase; }
         
-        /* PDF için 6 KUTULU YENİ GENEL DURUM */
-        .pdf-summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-        /* İlk 4 kutu genel durum, son 2 kutu trend */
-        .pdf-summary-item { background: #f8f9fa; padding: 8px; border-radius: 6px; text-align: center; border: 1px solid #ddd; display: flex; flex-direction: column; justify-content: center; }
-        .pdf-summary-label { font-size: 10px; color: #555; font-weight: bold; margin-bottom: 2px; }
-        .pdf-summary-value { font-size: 14px; font-weight: bold; color: #1e3c72; }
-        .pdf-summary-sub { font-size: 9px; color: #888; }
+        /* PDF İÇİN GENEL DURUM (PANEL İLE BİREBİR AYNI YAPI) */
+        .pdf-summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+        .pdf-summary-item { background: #f8f9fa; padding: 12px 8px; border-radius: 6px; text-align: center; border: 1px solid #ddd; display: flex; flex-direction: column; justify-content: center; }
+        .pdf-summary-label { font-size: 10px; color: #555; font-weight: bold; margin-bottom: 4px; }
+        .pdf-summary-value { font-size: 16px; font-weight: bold; color: #1e3c72; }
+        .pdf-summary-sub { font-size: 9px; color: #888; margin-top: 2px; }
         
-        .pdf-trend-item { padding: 8px; border-radius: 6px; text-align: left; }
-        .pdf-trend-item.up { background: #f0fdf4; border: 1px solid #2ecc71; }
-        .pdf-trend-item.down { background: #fdf0f0; border: 1px solid #e74c3c; }
-        .pdf-trend-label { font-size: 10px; font-weight: bold; margin-bottom: 2px; text-transform: uppercase; }
-        .pdf-trend-item.up .pdf-trend-label { color: #27ae60; }
-        .pdf-trend-item.down .pdf-trend-label { color: #c0392b; }
+        /* PDF İÇİN TREND KUTULARI */
+        .pdf-trends-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .pdf-trend-box { padding: 12px; border-radius: 6px; text-align: left; border: 1px solid #ccc; }
+        .pdf-trend-box.up { background: #f0fdf4; border-color: #2ecc71; }
+        .pdf-trend-box.down { background: #fdf0f0; border-color: #e74c3c; }
+        .pdf-trend-title { font-size: 11px; font-weight: bold; margin-bottom: 6px; display: flex; align-items: center; gap: 4px; }
+        .pdf-trend-box.up .pdf-trend-title { color: #27ae60; }
+        .pdf-trend-box.down .pdf-trend-title { color: #c0392b; }
         .pdf-trend-list { font-size: 10px; padding-left: 15px; margin: 0; }
-        .pdf-trend-list li { margin-bottom: 1px; }
+        .pdf-trend-list li { margin-bottom: 2px; }
 
         .pdf-tables-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 12px; }
         .pdf-table-container { border: 1px solid #ccc; border-radius: 6px; overflow: hidden; }
@@ -178,7 +177,6 @@
             .trend-container-panel { grid-template-columns: 1fr; }
             .pdf-menu-btn { position: relative; top:0; right:0; margin: 10px auto; display: block; }
             .dropdown-menu { position: relative; top:0; right:0; width: 100%; }
-            /* PDF mobil için sütunları düzenle */
             .pdf-summary-grid { grid-template-columns: 1fr 1fr; }
             .pdf-tables-grid { grid-template-columns: 1fr; }
         }
@@ -198,11 +196,9 @@
 
         <div class="layout-grid">
             <div class="left-panel">
-                <!-- SINIF ÖZETİ VE TRENDLER BİRLEŞTİRİLDİ -->
                 <div class="class-summary-box">
                     <div class="summary-title">📊 Sınıf Genel Durumu</div>
                     
-                    <!-- İlk 4 Kutu -->
                     <div class="summary-grid">
                         <div class="summary-item"><div class="summary-label">Toplam Yapılan Deneme</div><div class="summary-value" id="ozetToplamDeneme">-</div></div>
                         <div class="summary-item"><div class="summary-label">Sınıf Genel Ort.</div><div class="summary-value" id="ozetSinifOrt">-</div></div>
@@ -210,7 +206,6 @@
                         <div class="summary-item"><div class="summary-label">En Düşük Ortalama</div><div class="summary-value" id="ozetEnDusukOrt" style="color: #c0392b;">-</div><span class="summary-sub" id="ozetEnDusukDeneme">-</span></div>
                     </div>
 
-                    <!-- Son 2 Kutu (Trendler) -->
                     <div class="trend-container-panel">
                         <div class="trend-box-panel trend-up-panel">
                             <div class="trend-title-panel">📈 Son 3 Denemede Yükselişte</div>
@@ -279,7 +274,7 @@
         </div>
     </div>
 
-    <!-- SADECE PDF İÇİN GİZLİ ALAN (YENİ 6'LI DÜZEN) -->
+    <!-- SADECE PDF İÇİN GİZLİ ALAN -->
     <div id="pdf-report-area">
         <div class="report-header">
             <h1>VBS Sınıf Özet Raporu</h1>
@@ -288,37 +283,39 @@
         
         <div class="pdf-section">
             <h2>📊 Sınıf Genel Durumu</h2>
+            
+            <!-- 1. Satır: 4 Genel Bilgi Kutusu -->
             <div class="pdf-summary-grid">
-                <!-- İlk 4 Kutu (Genel Bilgiler) -->
                 <div class="pdf-summary-item">
-                    <div class="pdf-summary-label">Toplam Deneme</div>
+                    <div class="pdf-summary-label">Toplam Yapılan Deneme</div>
                     <div class="pdf-summary-value" id="pdfToplamDeneme">-</div>
                 </div>
                 <div class="pdf-summary-item">
-                    <div class="pdf-summary-label">Sınıf Ortalaması</div>
+                    <div class="pdf-summary-label">Sınıf Genel Ort.</div>
                     <div class="pdf-summary-value" id="pdfSinifOrt">-</div>
                 </div>
                 <div class="pdf-summary-item">
-                    <div class="pdf-summary-label">En Yüksek Ort.</div>
+                    <div class="pdf-summary-label">En Yüksek Ortalama</div>
                     <div class="pdf-summary-value" style="color: #27ae60;" id="pdfEnYuksekOrt">-</div>
                     <div class="pdf-summary-sub" id="pdfEnYuksekDeneme">-</div>
                 </div>
                 <div class="pdf-summary-item">
-                    <div class="pdf-summary-label">En Düşük Ort.</div>
+                    <div class="pdf-summary-label">En Düşük Ortalama</div>
                     <div class="pdf-summary-value" style="color: #c0392b;" id="pdfEnDusukOrt">-</div>
                     <div class="pdf-summary-sub" id="pdfEnDusukDeneme">-</div>
                 </div>
+            </div>
 
-                <!-- Son 2 Kutu (Trendler) -->
-                <div class="pdf-trend-item up">
-                    <div class="pdf-trend-label">📈 Yükselişte</div>
+            <!-- 2. Satır: Yan Yana 2 Trend Kutusu -->
+            <div class="pdf-trends-grid">
+                <div class="pdf-trend-box up">
+                    <div class="pdf-trend-title">📈 Son 3 Denemede Yükselişte</div>
                     <ul class="pdf-trend-list" id="pdfYukselisListesi"></ul>
                 </div>
-                <div class="pdf-trend-item down">
-                    <div class="pdf-trend-label">📉 Düşüşte</div>
+                <div class="pdf-trend-box down">
+                    <div class="pdf-trend-title">📉 Son 3 Denemede Düşüşte</div>
                     <ul class="pdf-trend-list" id="pdfDususListesi"></ul>
                 </div>
-                <!-- Boş kalan 2 gözü doldurmak için veya trendleri 2 sütuna yaymak için -->
             </div>
         </div>
 
