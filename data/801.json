@@ -3,6 +3,16 @@
   "name": "Emir Kaya",
   "exams": [
     {
+      "examName": "mrv5",
+      "examDate": "2026-12-07",
+      "score": 30,
+      "yuzde": "37.50",
+      "rank": 11,
+      "totalStudents": 11,
+      "classAverage": 57.98,
+      "totalQuestions": 80
+    },
+    {
       "examName": "mrv4",
       "examDate": "2026-12-07",
       "score": 65,
