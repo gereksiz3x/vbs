@@ -3,6 +3,16 @@
   "name": "Büşra Karahanlı",
   "exams": [
     {
+      "examName": "mrv5",
+      "examDate": "2026-12-07",
+      "score": 68.75,
+      "yuzde": "85.94",
+      "rank": 3,
+      "totalStudents": 11,
+      "classAverage": 57.98,
+      "totalQuestions": 80
+    },
+    {
       "examName": "mrv4",
       "examDate": "2026-12-07",
       "score": 73.75,
