@@ -3,6 +3,16 @@
   "name": "Hacer Kılınç",
   "exams": [
     {
+      "examName": "mrv5",
+      "examDate": "2026-12-07",
+      "score": 65,
+      "yuzde": "81.25",
+      "rank": 6,
+      "totalStudents": 11,
+      "classAverage": 57.98,
+      "totalQuestions": 80
+    },
+    {
       "examName": "mrv4",
       "examDate": "2026-12-07",
       "score": 73.75,
