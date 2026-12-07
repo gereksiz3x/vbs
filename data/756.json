@@ -3,6 +3,16 @@
   "name": "Yarım Çağlar",
   "exams": [
     {
+      "examName": "mrv5",
+      "examDate": "2026-12-07",
+      "score": 70.25,
+      "yuzde": "87.81",
+      "rank": 2,
+      "totalStudents": 11,
+      "classAverage": 57.98,
+      "totalQuestions": 80
+    },
+    {
       "examName": "mrv4",
       "examDate": "2026-12-07",
       "score": 75.25,
