@@ -3,6 +3,16 @@
   "name": "Hacer Kılınç",
   "exams": [
     {
+      "examName": "e10",
+      "examDate": "2026-12-18",
+      "score": 62.5,
+      "yuzde": "78.13",
+      "rank": 4,
+      "totalStudents": 12,
+      "classAverage": 54.6,
+      "totalQuestions": 80
+    },
+    {
       "examName": "d3",
       "examDate": "2026-12-18",
       "score": 71.25,
