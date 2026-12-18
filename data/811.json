@@ -3,6 +3,16 @@
   "name": "Hülya Bila",
   "exams": [
     {
+      "examName": "d3",
+      "examDate": "2026-12-18",
+      "score": 50.5,
+      "yuzde": "63.13",
+      "rank": 11,
+      "totalStudents": 13,
+      "classAverage": 62.15,
+      "totalQuestions": 80
+    },
+    {
       "examName": "mrv5",
       "examDate": "2026-12-07",
       "score": 54.25,
