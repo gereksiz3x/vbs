@@ -3,6 +3,16 @@
   "name": "Yarım Çağlar",
   "exams": [
     {
+      "examName": "ydp7",
+      "examDate": "2026-12-18",
+      "score": 65.25,
+      "yuzde": "81.56",
+      "rank": 6,
+      "totalStudents": 14,
+      "classAverage": 60.73,
+      "totalQuestions": 80
+    },
+    {
       "examName": "e10",
       "examDate": "2026-12-18",
       "score": 61.75,
