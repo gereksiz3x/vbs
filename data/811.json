@@ -3,6 +3,16 @@
   "name": "Hülya Bila",
   "exams": [
     {
+      "examName": "ydp7",
+      "examDate": "2026-12-18",
+      "score": 57.75,
+      "yuzde": "72.19",
+      "rank": 11,
+      "totalStudents": 14,
+      "classAverage": 60.73,
+      "totalQuestions": 80
+    },
+    {
       "examName": "e10",
       "examDate": "2026-12-18",
       "score": 46.25,
