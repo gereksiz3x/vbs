@@ -3,6 +3,16 @@
   "name": "Ömer Beren Türkmenoğlu",
   "exams": [
     {
+      "examName": "ydp7",
+      "examDate": "2026-12-18",
+      "score": 75,
+      "yuzde": "93.75",
+      "rank": 2,
+      "totalStudents": 14,
+      "classAverage": 60.73,
+      "totalQuestions": 80
+    },
+    {
       "examName": "e10",
       "examDate": "2026-12-18",
       "score": 71.25,
