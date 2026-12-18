@@ -3,6 +3,16 @@
   "name": "Begüm Bindebir",
   "exams": [
     {
+      "examName": "d3",
+      "examDate": "2026-12-18",
+      "score": 76.25,
+      "yuzde": "95.31",
+      "rank": 3,
+      "totalStudents": 13,
+      "classAverage": 62.15,
+      "totalQuestions": 80
+    },
+    {
       "examName": "ydp6",
       "examDate": "2026-12-02",
       "score": 75,
