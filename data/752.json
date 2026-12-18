@@ -3,6 +3,16 @@
   "name": "Belinay Cifçi",
   "exams": [
     {
+      "examName": "ydp7",
+      "examDate": "2026-12-18",
+      "score": 51.5,
+      "yuzde": "64.38",
+      "rank": 12,
+      "totalStudents": 14,
+      "classAverage": 60.73,
+      "totalQuestions": 80
+    },
+    {
       "examName": "ydp6",
       "examDate": "2026-12-02",
       "score": 60.25,
