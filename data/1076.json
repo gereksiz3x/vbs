@@ -3,6 +3,16 @@
   "name": "Büşra Karahanlı",
   "exams": [
     {
+      "examName": "ydp7",
+      "examDate": "2026-12-18",
+      "score": 68.75,
+      "yuzde": "85.94",
+      "rank": 4,
+      "totalStudents": 14,
+      "classAverage": 60.73,
+      "totalQuestions": 80
+    },
+    {
       "examName": "d3",
       "examDate": "2026-12-18",
       "score": 70,
