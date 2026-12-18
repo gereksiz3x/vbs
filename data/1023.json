@@ -3,6 +3,16 @@
   "name": "Ece Sert",
   "exams": [
     {
+      "examName": "e10",
+      "examDate": "2026-12-18",
+      "score": 75,
+      "yuzde": "93.75",
+      "rank": 1,
+      "totalStudents": 12,
+      "classAverage": 54.6,
+      "totalQuestions": 80
+    },
+    {
       "examName": "d3",
       "examDate": "2026-12-18",
       "score": 78.75,
