@@ -3,6 +3,16 @@
   "name": "Nurten Karataş",
   "exams": [
     {
+      "examName": "j5",
+      "examDate": "2026-12-18",
+      "score": 69.25,
+      "yuzde": "86.56",
+      "rank": 8,
+      "totalStudents": 13,
+      "classAverage": 68.92,
+      "totalQuestions": 80
+    },
+    {
       "examName": "ydp7",
       "examDate": "2026-12-18",
       "score": 64,
