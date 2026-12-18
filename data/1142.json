@@ -3,6 +3,16 @@
   "name": "Nur Eymen Yılmaz",
   "exams": [
     {
+      "examName": "d3",
+      "examDate": "2026-12-18",
+      "score": 56.25,
+      "yuzde": "70.31",
+      "rank": 9,
+      "totalStudents": 13,
+      "classAverage": 62.15,
+      "totalQuestions": 80
+    },
+    {
       "examName": "mrv5",
       "examDate": "2026-12-07",
       "score": 35,
