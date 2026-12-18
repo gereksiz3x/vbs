@@ -3,6 +3,16 @@
   "name": "Durmuş Efe Akkanat",
   "exams": [
     {
+      "examName": "j5",
+      "examDate": "2026-12-18",
+      "score": 69.5,
+      "yuzde": "86.88",
+      "rank": 7,
+      "totalStudents": 13,
+      "classAverage": 68.92,
+      "totalQuestions": 80
+    },
+    {
       "examName": "mrv6",
       "examDate": "2026-12-18",
       "score": 60,
