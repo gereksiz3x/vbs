@@ -3,6 +3,16 @@
   "name": "Begüm Bindebir",
   "exams": [
     {
+      "examName": "d4",
+      "examDate": "2026-12-24",
+      "score": 72.5,
+      "yuzde": "90.63",
+      "rank": 4,
+      "totalStudents": 13,
+      "classAverage": 63.06,
+      "totalQuestions": 80
+    },
+    {
       "examName": "mrv7",
       "examDate": "2026-12-24",
       "score": 66.25,
