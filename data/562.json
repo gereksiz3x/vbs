@@ -3,6 +3,16 @@
   "name": "Durmuş Efe Akkanat",
   "exams": [
     {
+      "examName": "ydp8",
+      "examDate": "2026-12-24",
+      "score": 70.5,
+      "yuzde": "88.13",
+      "rank": 7,
+      "totalStudents": 13,
+      "classAverage": 69.04,
+      "totalQuestions": 80
+    },
+    {
       "examName": "e11",
       "examDate": "2026-12-24",
       "score": 70.25,
