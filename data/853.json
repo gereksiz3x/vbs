@@ -3,6 +3,16 @@
   "name": "İclal Atalan",
   "exams": [
     {
+      "examName": "e11",
+      "examDate": "2026-12-24",
+      "score": 28.25,
+      "yuzde": "35.31",
+      "rank": 13,
+      "totalStudents": 13,
+      "classAverage": 63.96,
+      "totalQuestions": 80
+    },
+    {
       "examName": "mrv6",
       "examDate": "2026-12-18",
       "score": 25,
