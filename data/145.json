@@ -3,6 +3,16 @@
   "name": "Hilal Aşık",
   "exams": [
     {
+      "examName": "e11",
+      "examDate": "2026-12-24",
+      "score": 59.5,
+      "yuzde": "74.38",
+      "rank": 10,
+      "totalStudents": 13,
+      "classAverage": 63.96,
+      "totalQuestions": 80
+    },
+    {
       "examName": "j5",
       "examDate": "2026-12-18",
       "score": 70.5,
