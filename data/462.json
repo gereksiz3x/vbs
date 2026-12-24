@@ -3,6 +3,16 @@
   "name": "Efe Barsan",
   "exams": [
     {
+      "examName": "mrv7",
+      "examDate": "2026-12-24",
+      "score": 60.75,
+      "yuzde": "75.94",
+      "rank": 9,
+      "totalStudents": 15,
+      "classAverage": 60.68,
+      "totalQuestions": 80
+    },
+    {
       "examName": "ydp8",
       "examDate": "2026-12-24",
       "score": 54,
